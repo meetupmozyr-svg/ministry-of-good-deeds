@@ -1054,10 +1054,18 @@ document.querySelector("#open-book").addEventListener("click", () => {
         "Бюро добрых дел",
         "Можно подарить не только вещь, но и внимание, время и поддержку."
       )}
-      <section class="card-panel">
-        <article class="soon">
-          <div class="soon-head"><span class="status">Проверенная инициатива</span>${decorImg("evergreen-sprig", "decor-inline")}</div>
-          <h2>Ёлка желаний</h2>
+<section class="card-panel">
+            <article class="soon">
+              <div class="soon-head"><span class="status">Зимняя почта</span>${decorImg("gold-star-ornament", "decor-inline")}</div>
+              <h2>Мешок чудес: новогодние предсказания</h2>
+              <p>Тот самый волшебный мешок из приёмной Министерства! Загляните внутрь и достаньте своё тёплое предсказание или напутствие к праздникам.</p>
+              <div class="actions" style="margin-top:12px">
+                <a class="button red" href="zimnyaya-pochta.html">✨ Достать предсказание</a>
+              </div>
+            </article>
+            <article class="soon">
+              <div class="soon-head"><span class="status">Проверенная инициатива</span>${decorImg("evergreen-sprig", "decor-inline")}</div>
+              <h2>Ёлка желаний</h2>
           <p>Всероссийская акция, где можно выбрать открытку и исполнить новогоднюю мечту ребёнка из уязвимой категории.</p>
           <div class="actions"><a class="button" href="https://xn--80aanbeohciex.xn--p1ai/" target="_blank" rel="noopener noreferrer">Открыть проект</a></div>
         </article>
