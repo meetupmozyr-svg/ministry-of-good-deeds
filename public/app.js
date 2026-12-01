@@ -49,7 +49,7 @@ const resources = [
   { id: "tv5monde", title: "TV5MONDE", category: "Языки", tag: "Французский", access: "Бесплатно", accessTone: "free", description: "Тысячи заданий для уровней A1–B2 на основе подлинных видеосюжетов и репортажей.", url: "https://apprendre.tv5monde.com/", terms: "Бесплатный ресурс без рекламы.", termsUrl: "https://support-apprendre.tv5monde.com/support/solutions/articles/61000298831-warum-franz%C3%B6sisch-mit-tv5monde-lernen-" },
   { id: "rfi-francais", title: "RFI – Le français facile", category: "Языки", tag: "Французский", access: "Бесплатно", accessTone: "free", description: "Аутентичные новости, аудио с транскриптами и упражнения для актуальных тем.", url: "https://francaisfacile.rfi.fr/fr/", terms: "Основные учебные материалы доступны бесплатно.", termsUrl: "https://francaisfacile.rfi.fr/fr/" },
   { id: "dw-nicos-weg", title: "DW – Nicos Weg", category: "Языки", tag: "Немецкий", access: "Бесплатно", accessTone: "free", description: "Сюжетный видеокурс уровней A1–B1 о жизни в Германии с упражнениями и лексикой.", url: "https://learngerman.dw.com/", terms: "Курс предоставляется бесплатно; есть поддержка на русском языке.", termsUrl: "https://learngerman.dw.com/" },
-  { id: "goethe-uebungen", title: "Goethe – Deutsch für dich", category: "Языки", tag: "Немецкий", access: "Бесплатно", accessTone: "free", description: "Более 260 интерактивных упражнений по немецкому для разных уровней и сообщество.", url: "https://www.goethe.de/ins/gb/en/spr/ueb.html", terms: "Бесплатно; для сообщества может понадобиться регистрация.", termsUrl: "https://www.goethe.de/ins/gb/en/spr/ueb.html" },
+  { id: "goethe-uebungen", title: "Goethe – Deutsch для dich", category: "Языки", tag: "Немецкий", access: "Бесплатно", accessTone: "free", description: "Более 260 интерактивных упражнений по немецкому для разных уровней и сообщество.", url: "https://www.goethe.de/ins/gb/en/spr/ueb.html", terms: "Бесплатно; для сообщества может понадобиться регистрация.", termsUrl: "https://www.goethe.de/ins/gb/en/spr/ueb.html" },
   { id: "nhk-japanese", title: "NHK Easy Japanese", category: "Языки", tag: "Японский", access: "Бесплатно", accessTone: "free", description: "Курс для начинающих: короткие видеодиалоги, аудио и фразы для повседневных ситуаций.", url: "https://www.nhk.or.jp/lesson/en/", terms: "Базовый курс бесплатен; есть многоязычная поддержка.", termsUrl: "https://www.nhk.or.jp/lesson/en/" },
   { id: "kanji-alive", title: "Kanji alive", category: "Языки", tag: "Японский", access: "Бесплатно", accessTone: "free", description: "Поиск кандзи, анимация порядка черт, радикалы и примеры для отработки письма.", url: "https://app.kanjialive.com/", terms: "Веб-приложение бесплатно; при повторном использовании данных действует лицензия CC BY.", termsUrl: "https://kanjialive.com/" },
   { id: "hanzi-writer", title: "Hanzi Writer", category: "Языки", tag: "Китайский", access: "Бесплатно", accessTone: "free", description: "Анимация порядка черт китайских иероглифов и интерактивная тренировка письма.", url: "https://hanziwriter.org/demo.html", terms: "Демо и open-source библиотека бесплатны.", termsUrl: "https://hanziwriter.org/" },
@@ -73,10 +73,10 @@ const roleMeta = {
   "Хранитель тепла": { key: "warm", emoji: "🕯️", desc: "Зажигает на онлайн-уроках уютный свет, к которому хочется возвращаться даже в самую вьюжную неделю." },
   "Архивариус чудес": { key: "wonder", emoji: "✨", desc: "Находит маленькие открытия в каждой теме и превращает обычный пример в зимнее чудо." },
   "Мастер тёплых писем": { key: "letter", emoji: "🪶", desc: "Превращает слова, открытки и заметки в настоящую поддержку через экран." },
-  "Маяк поддержки": { key: "care", emoji: "🧭", desc: "Помогает не сбиться с курса и спокойно дойти до любой цели." },
+  "Маяк поддержки": { key: "care", emoji: "🧭", desc: "Помогает не потеряться в сложной теме и спокойно дойти до цели." },
   "Дежурный по ночным идеям": { key: "owl", emoji: "🦉", desc: "Придумывает лучшие разминки и ходы, когда город уже укутан снегом." },
   "Хранитель тайных подарков": { key: "gift", emoji: "🎁", desc: "Умеет спрятать в занятии сюрприз, который запомнится ученикам надолго." },
-  "Алхимик зимнего какао": { key: "tea", emoji: "☕", desc: "Смешивает терпение, юмор и знание в идеальный согревающий рецепт урока." },
+  "Алхимик зимнего какао": { key: "tea", emoji: "☕", desc: "Смешивает терпение, юмор и знания в идеальный согревающий рецепт урока." },
   "Смотритель морозных узоров": { key: "crystal", emoji: "❄️", desc: "Замечает тонкую красоту в деталях и бережно собирает её в систему." }
 };
 
@@ -333,28 +333,25 @@ function postmarkSvg() {
 }
 
 function passCardHtml() {
-  const riddleDone = state.completed.includes("first-riddle");
   const meta = getRoleMeta(state.title);
   return `
-  ${decorImg("burgundy-bow", "pass-bow-img")}
   <article class="pass-card${passBgImg ? " has-pass-bg" : ""}">
     <div class="pass-slot" aria-hidden="true"></div>
     <div class="pass-title-main">ПРОПУСК</div>
-    <div class="pass-subtitle">Министерство добрых дел</div>
+    <div class="pass-subtitle">МИНИСТЕРСТВО ДОБРЫХ ДЕЛ</div>
     <div class="pass-portrait-row">
       ${laurelSvg()}
       <div class="pass-arch" aria-hidden="true">
-       <img class="pass-avatar" src="avatars/${esc(meta.key)}.png" alt="" hidden onload="this.hidden=false;this.parentElement.classList.add('has-avatar')" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='avatars/${esc(meta.key)}.webp';}else{this.remove();}">
+        <img class="pass-avatar" src="avatars/${esc(meta.key)}.png" alt="" hidden onload="this.hidden=false;this.parentElement.classList.add('has-avatar')" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='avatars/${esc(meta.key)}.webp';}else{this.remove();}">
         <span class="pass-emoji">${esc(meta.emoji)}</span>
       </div>
       ${laurelSvg("right")}
     </div>
-<h2>${esc(state.name)}</h2>
+    <h2>${esc(state.name)}</h2>
     <span class="rank-ribbon">${esc(meta.emoji)} ${esc(state.title)}</span>
     <p class="pass-role-desc">${esc(meta.desc)}</p>
     <p class="pass-num">${esc(passNumber())}</p>
     <p class="pass-season">ЗИМА · 2026/2027</p>
-
     <img class="pass-wax-img" src="assets/decorations/wax-seal-snowflake.png" alt="" hidden onload="this.hidden=false;this.nextElementSibling.setAttribute('hidden','')" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='assets/decorations/wax-seal-snowflake.webp';}else{this.remove();}">
     ${postmarkSvg()}
   </article>`;
@@ -373,9 +370,13 @@ function roundRectPath(ctx, x, y, w, h, r) {
 function loadImageOptional(url) {
   return new Promise(resolve => {
     const img = new Image();
-    img.crossOrigin = "anonymous";
-    img.onload = () => resolve(img);
-    img.onerror = () => resolve(null);
+    let done = false;
+    const finish = res => {
+      if (!done) { done = true; resolve(res); }
+    };
+    img.onload = () => finish(img);
+    img.onerror = () => finish(null);
+    setTimeout(() => finish(null), 2500);
     img.src = url;
   });
 }
@@ -440,6 +441,7 @@ async function downloadPassPng() {
   const btn = document.querySelector("#download-pass");
   if (btn) btn.disabled = true;
   try {
+    toast("Готовим пропуск…");
     const meta = getRoleMeta(state.title);
     const [avatarImg, waxSealImg, cardBg, deskBg] = await Promise.all([
       loadImageAny([`avatars/${meta.key}.png`, `avatars/${meta.key}.webp`]),
@@ -452,7 +454,7 @@ async function downloadPassPng() {
     canvas.width = 900;
     canvas.height = 1240;
     const ctx = canvas.getContext("2d");
-    if (!ctx) return;
+    if (!ctx) throw new Error("Canvas context is unavailable");
 
     if (deskBg) {
       const scale = Math.max(900 / deskBg.width, 1240 / deskBg.height);
@@ -495,7 +497,8 @@ async function downloadPassPng() {
       roundRectPath(ctx, 386, 174, 128, 22, 11);
       ctx.fill();
     }
-ctx.textAlign = "center";
+
+    ctx.textAlign = "center";
     ctx.fillStyle = "#1e3a31";
     ctx.font = "600 42px Georgia, serif";
     ctx.fillText("ПРОПУСК", 450, 294);
@@ -504,7 +507,7 @@ ctx.textAlign = "center";
     ctx.font = "bold 17px sans-serif";
     ctx.fillText("МИНИСТЕРСТВО ДОБРЫХ ДЕЛ", 450, 326);
 
-if (avatarImg) {
+    if (avatarImg) {
       const s = Math.min(280 / avatarImg.width, 290 / avatarImg.height);
       const aw = avatarImg.width * s;
       const ah = avatarImg.height * s;
@@ -532,21 +535,20 @@ if (avatarImg) {
 
     ctx.fillStyle = "#1e3a31";
     ctx.font = "56px Georgia, serif";
-    ctx.fillText((state.name || "Гость").slice(0, 24), 450, 680);
+    ctx.fillText((state.name || "Гость").slice(0, 24), 450, 670);
 
     ctx.fillStyle = "#9d3443";
-    roundRectPath(ctx, 165, 720, 570, 68, 34);
+    roundRectPath(ctx, 165, 705, 570, 68, 34);
     ctx.fill();
 
-ctx.fillStyle = "#fff9ee";
+    ctx.fillStyle = "#fff9ee";
     ctx.font = "bold 26px sans-serif";
-    ctx.fillText(`${meta.emoji} ${state.title}`, 450, 764);
+    ctx.fillText(`${meta.emoji} ${state.title}`, 450, 749);
 
-    // Character description on saved PNG
     ctx.fillStyle = "#5f5445";
     ctx.font = "20px Georgia, serif";
     const words = (meta.desc || "").split(" ");
-    let line = "", descY = 822;
+    let line = "", descY = 812;
     for (const w of words) {
       const test = line ? line + " " + w : w;
       if (ctx.measureText(test).width > 480) {
@@ -563,7 +565,7 @@ ctx.fillStyle = "#fff9ee";
     ctx.font = "bold 26px Georgia, serif";
     ctx.fillText(passNumber(), 450, Math.max(descY + 44, 915));
 
-ctx.fillStyle = "#665b4c";
+    ctx.fillStyle = "#665b4c";
     ctx.font = "bold 20px sans-serif";
     ctx.fillText("ЗИМА · 2026/2027", 450, 1080);
 
@@ -573,23 +575,9 @@ ctx.fillStyle = "#665b4c";
       ctx.rotate(-0.12);
       ctx.drawImage(waxSealImg, -72, -72, 144, 144);
       ctx.restore();
-    } else {
-      ctx.save();
-      ctx.translate(650, 1005);
-      ctx.rotate(-0.18);
-      ctx.strokeStyle = "rgba(157,52,67,0.55)";
-      ctx.lineWidth = 4;
-      ctx.setLineDash([10, 6]);
-      ctx.beginPath();
-      ctx.arc(0, 0, 62, 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.fillStyle = "rgba(157,52,67,0.72)";
-      ctx.font = "46px Georgia, serif";
-      ctx.fillText("❄", 0, 16);
-      ctx.restore();
     }
 
-const dataUrl = canvas.toDataURL("image/png");
+    const dataUrl = canvas.toDataURL("image/png");
     canvas.toBlob(blob => {
       if (!blob) {
         toast("Не удалось сформировать PNG.");
@@ -640,7 +628,7 @@ function renderQuizSection() {
         <p style="margin-top:6px"><strong>${esc(meta.emoji)} ${esc(state.title)}</strong></p>
         <p class="note" style="margin-top:6px">${esc(meta.desc)}</p>
       </div>
-      <p class="note">Пройдите викторину из 6 зимних вопросов, чтобы узнать своё министерское звание и получить уникальный значок на пропуск.</p>
+      <p class="note">Ответьте на 6 зимних вопросов, чтобы узнать своё звание в Министерстве и получить значок на пропуск.</p>
       <div class="actions"><button type="button" class="button red" id="start-quiz">Пройти викторину (6 вопросов)</button></div>
     </div>`;
   }
@@ -681,7 +669,7 @@ function renderGate() {
         <div class="gate-body">
           ${snowflakeSvg()}
           <h1>Тайна зимнего входа</h1>
-          <p class="intro">Чтобы зажечь фонари в Холле и открыть комнаты, подберите ключ-отгадку.</p>
+          <p class="intro">Чтобы зажечь огни в Холле и открыть двери, разгадайте зимний секрет.</p>
           <blockquote class="gate-riddle">${esc(entranceRiddle.text)}</blockquote>
           <div class="gate-options">
             ${entranceRiddle.options.map(opt => `<button type="button" class="gate-option" data-gate-choice="${esc(opt.id)}">${esc(opt.label)}</button>`).join("")}
@@ -818,16 +806,16 @@ function renderOnboarding() {
         </div>
         <div class="gate-body">
           ${decorImg("vintage-lantern", "decor-star")}
-<h1>Оформите свой пропуск</h1>
-        <p class="intro">Добро пожаловать! Ответьте на 6 коротких вопросов, чтобы узнать своё звание в Министерстве и получить именной значок. Если спешите, этот шаг можно пропустить.</p>
-        <form id="onboard-name-form" class="onboard-form">
-          <label for="onboard-name">Как подписать пропуск?</label>
-          <input id="onboard-name" type="text" maxlength="40" required value="${esc(state.name)}">
-          <div class="onboard-actions">
-            <button type="submit" class="button red">${ICONS.spark} Пройти викторину и получить пропуск</button>
-            <button type="button" class="button secondary" id="onboard-skip-all">Пропустить и войти в Холл</button>
-          </div>
-        </form>
+          <h1>Оформите свой пропуск</h1>
+          <p class="intro">Добро пожаловать! Ответьте на 6 коротких вопросов, чтобы узнать своё звание в Министерстве и получить именной значок. Если спешите, этот шаг можно пропустить.</p>
+          <form id="onboard-name-form" class="onboard-form">
+            <label for="onboard-name">Как подписать пропуск?</label>
+            <input id="onboard-name" type="text" maxlength="40" required value="${esc(state.name)}">
+            <div class="onboard-actions">
+              <button type="submit" class="button red">${ICONS.spark} Пройти викторину и получить пропуск</button>
+              <button type="button" class="button secondary" id="onboard-skip-all">Пропустить и войти в Холл</button>
+            </div>
+          </form>
         </div>
       </section>
     </div>
@@ -898,7 +886,7 @@ function render() {
           <div class="hero-scrim">
             <span class="eyebrow">Бюро тёплых писем</span>
             <h1>Добро пожаловать,<br>${greetingName}!</h1>
-            <p class="intro">38 полезных находок, идеи к празднику и тёплые дела.</p>
+            <p class="intro">38 проверенных находок для уроков, идеи к празднику и тёплые дела.</p>
             <div class="hero-actions">
               <a class="button red" href="#map">${ICONS.map} Карта</a>
               <a class="button cream" href="#pass">Мой пропуск</a>
@@ -906,9 +894,9 @@ function render() {
           </div>
         </section>
       </div>
- ${window.MinistryAdvent ? window.MinistryAdvent.renderHtml() : ""}
+      ${window.MinistryAdvent ? window.MinistryAdvent.renderHtml() : ""}
     </div>`;
-} else if (page === "map") {
+  } else if (page === "map") {
     main.innerHTML = `<div class="shell">
       <div class="map-head-wrap">
         <p class="map-subtitle">Выберите дверь — все пространства открыты без обязательных заданий</p>
@@ -926,7 +914,7 @@ function render() {
         </div>
       </div>
 
-     <div class="room-list">
+      <div class="room-list">
         <a class="room-card" href="#library">
           <span class="door-mini door-mini-lib" aria-hidden="true"></span>
           <div class="room-card-body"><h2>Библиотека находок</h2><p>38 проверенных сервисов для уроков</p></div>
@@ -960,7 +948,8 @@ function render() {
         <div class="filters" aria-label="Разделы библиотеки">
           ${["Все", "Языки", "Школьные предметы", "Дошкольникам и младшим", "Для разных уроков"].map(f => `<button class="filter" data-filter="${esc(f)}" aria-pressed="${filter === f}">${esc(f)}</button>`).join("")}
         </div>
-<div class="catalog-meta"><span id="result-count"></span><button type="button" class="random-pill" id="random-resource">✨ Случайная находка</button></div>        <div id="results" class="resource-grid"></div>
+        <div class="catalog-meta"><span id="result-count"></span><button type="button" class="random-pill" id="random-resource">✨ Случайная находка</button></div>
+        <div id="results" class="resource-grid"></div>
         <div class="license-callout"><strong>О лицензиях:</strong> не все бесплатные сайты разрешают коммерческое использование. У <strong>PhET</strong>, <strong>GeoGebra</strong>, <strong>Mathigon Polypad</strong> и <strong>Forvo</strong> коммерческое применение на платных уроках требует проверки условий.</div>
       </section>
     </div>`;
@@ -969,7 +958,7 @@ function render() {
       search = e.target.value;
       renderResults();
     });
-document.querySelector("#open-book").addEventListener("click", () => {
+    document.querySelector("#open-book").addEventListener("click", () => {
       const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const input = document.querySelector("#search");
       document.querySelector("#catalog").scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
@@ -978,7 +967,6 @@ document.querySelector("#open-book").addEventListener("click", () => {
       input.classList.add("is-pulsing");
       input.focus({ preventScroll: true });
     });
-
     document.querySelector("#random-resource").addEventListener("click", () => {
       const r = resources[Math.floor(Math.random() * resources.length)];
       if (!r) return;
@@ -1008,7 +996,6 @@ document.querySelector("#open-book").addEventListener("click", () => {
     </div>`;
     renderResults(true);
   } else if (page === "pass") {
-    const riddleDone = state.completed.includes("first-riddle");
     main.innerHTML = `<div class="shell">
       ${pageHeader("Личный пропуск", "Ваша карта сотрудника Министерства.")}
       <div class="pass-layout">
@@ -1016,7 +1003,6 @@ document.querySelector("#open-book").addEventListener("click", () => {
           ${passCardHtml()}
           <div class="actions">
             <button type="button" class="button cream" id="download-pass">⬇ Сохранить PNG</button>
-            ${!riddleDone ? `<button type="button" class="button secondary" id="replay-riddle-btn">Загадка входа</button>` : ""}
           </div>
         </div>
         <div class="card-panel">
@@ -1041,8 +1027,7 @@ document.querySelector("#open-book").addEventListener("click", () => {
         "Новогодние занятия, разминки и активности для ваших учеников."
       )}
       <section class="card-panel">
-        <article class="soon"><span class="status">С 1 декабря · языки</span><h2>Разминки и 8 новых уроков</h2><p>Адвент-разминки и обновлённые рождественские и новогодние уроки для разных уровней, плюс резервная копия на Google-сайте.</p></article>
-<article class="soon">
+        <article class="soon">
           <div class="soon-head"><span class="status">Работает сейчас</span>${decorImg("burgundy-bow", "decor-inline")}</div>
           <h2>Мастерская тёплых открыток</h2>
           <p>Создайте праздничную открытку для учеников и коллег прямо в браузере.</p>
@@ -1050,7 +1035,6 @@ document.querySelector("#open-book").addEventListener("click", () => {
             <a class="button red" href="postcards.html">✨ Открыть мастерскую открыток</a>
           </div>
         </article>
-        <article class="soon"><span class="status">С 1 декабря · начальная школа</span><h2>Комиксы, распечатки и раскраски</h2><p>Тематический поиск подарков и комиксов внутри уроков и карточки с распечатками для праздничных занятий.</p></article>        <article class="soon"><span class="status">7 декабря · IT и хоумскулинг</span><h2>Урок-викторина и челлендж Скайхаба</h2><p>Интерактивная викторина по компьютерной грамотности и алгоритмам, а также новогодний челлендж цифровых подарков и Python-проектов до конца января.</p></article>
         <article class="soon">
           <div class="soon-head"><span class="status">Доступно сейчас</span>${decorImg("paper-snowflake", "decor-inline")}</div>
           <h2>Фоны и расписание встреч</h2>
@@ -1060,6 +1044,8 @@ document.querySelector("#open-book").addEventListener("click", () => {
             <button type="button" class="button secondary" id="workshop-schedule-btn">Расписание встреч</button>
           </div>
         </article>
+        <article class="soon"><span class="status">С 1 декабря · начальная школа</span><h2>Комиксы, распечатки и раскраски</h2><p>Тематический поиск подарков и комиксов внутри уроков и карточки с распечатками для праздничных занятий.</p></article>
+        <article class="soon"><span class="status">7 декабря · IT и хоумскулинг</span><h2>Урок-викторина и челлендж Скайхаба</h2><p>Интерактивная викторина по компьютерной грамотности и алгоритмам, а также новогодний челлендж цифровых подарков и Python-проектов до конца января.</p></article>
       </section>
     </div>`;
   } else if (page === "bureau") {
@@ -1071,18 +1057,18 @@ document.querySelector("#open-book").addEventListener("click", () => {
         "Бюро добрых дел",
         "Можно подарить не только вещь, но и внимание, время и поддержку."
       )}
-<section class="card-panel">
-            <article class="soon">
-              <div class="soon-head"><span class="status">Зимняя почта</span>${decorImg("gold-star-ornament", "decor-inline")}</div>
-              <h2>Мешок чудес: новогодние предсказания</h2>
-              <p>Тот самый волшебный мешок из приёмной Министерства! Загляните внутрь и достаньте своё тёплое предсказание или напутствие к праздникам.</p>
-              <div class="actions" style="margin-top:12px">
-                <a class="button red" href="zimnyaya-pochta.html">✨ Достать предсказание</a>
-              </div>
-            </article>
-            <article class="soon">
-              <div class="soon-head"><span class="status">Проверенная инициатива</span>${decorImg("evergreen-sprig", "decor-inline")}</div>
-              <h2>Ёлка желаний</h2>
+      <section class="card-panel">
+        <article class="soon">
+          <div class="soon-head"><span class="status">Зимняя почта</span>${decorImg("gold-star-ornament", "decor-inline")}</div>
+          <h2>Мешок чудес: новогодние предсказания</h2>
+          <p>Тот самый волшебный мешок из приёмной Министерства! Загляните внутрь и достаньте своё тёплое предсказание или напутствие к праздникам.</p>
+          <div class="actions" style="margin-top:12px">
+            <a class="button red" href="zimnyaya-pochta.html">✨ Достать предсказание</a>
+          </div>
+        </article>
+        <article class="soon">
+          <div class="soon-head"><span class="status">Проверенная инициатива</span>${decorImg("evergreen-sprig", "decor-inline")}</div>
+          <h2>Ёлка желаний</h2>
           <p>Всероссийская акция, где можно выбрать открытку и исполнить новогоднюю мечту ребёнка из уязвимой категории.</p>
           <div class="actions"><a class="button" href="https://xn--80aanbeohciex.xn--p1ai/" target="_blank" rel="noopener noreferrer">Открыть проект</a></div>
         </article>
@@ -1092,7 +1078,7 @@ document.querySelector("#open-book").addEventListener("click", () => {
           <p>Публикуют реальные истории и списки необходимых вещей для семей, оказавшихся в тяжёлой ситуации.</p>
           <div class="actions"><a class="button" href="https://podaripodarok.org/families" target="_blank" rel="noopener noreferrer">Посмотреть истории</a></div>
         </article>
-<article class="soon">
+        <article class="soon">
           <div class="soon-head"><span class="status">Добровольное участие</span>${decorImg("wax-seal-snowflake", "decor-inline")}</div>
           <h2>Поделиться своей инициативой</h2>
           <p>Мы собираем проверенные проекты в разных странах, где живут преподаватели. Участие полностью добровольное — без баллов и рейтингов.</p>
@@ -1100,7 +1086,7 @@ document.querySelector("#open-book").addEventListener("click", () => {
         </article>
       </section>
     </div>`;
-} else {
+  } else {
     main.innerHTML = `<div class="shell">${pageHeader("Такой комнаты пока нет", "Вернитесь на карту и выберите одну из трёх дверей.")}</div>`;
   }
 
@@ -1184,19 +1170,14 @@ function bindActions() {
       }
     });
   }
-const wsWp = document.querySelector("#workshop-wallpapers-btn");
+
+  const dlBtn = document.querySelector("#download-pass");
+  if (dlBtn) dlBtn.addEventListener("click", downloadPassPng);
+
+  const wsWp = document.querySelector("#workshop-wallpapers-btn");
   if (wsWp) wsWp.addEventListener("click", () => window.MinistryAdvent?.openDay(3));
   const wsSch = document.querySelector("#workshop-schedule-btn");
   if (wsSch) wsSch.addEventListener("click", () => window.MinistryAdvent?.openDay(2));
-
-  const replayBtn = document.querySelector("#replay-riddle-btn");
-  if (replayBtn) {
-    replayBtn.addEventListener("click", () => {
-      gateOpen = false;
-      try { localStorage.removeItem(GATE_KEY); } catch {}
-      render();
-    });
-  }
 
   const startQuiz = document.querySelector("#start-quiz");
   if (startQuiz) {
@@ -1249,12 +1230,19 @@ window.addEventListener("keydown", e => {
 });
 
 main.addEventListener("click", async event => {
+  const dlTarget = event.target.closest("#download-pass");
+  if (dlTarget) {
+    downloadPassPng();
+    return;
+  }
+
   const tgLink = event.target.closest("[data-tg-link]");
   if (tgLink && tg?.openTelegramLink) {
     event.preventDefault();
     try { tg.openTelegramLink(tgLink.dataset.tgLink); } catch { window.open(tgLink.href, "_blank"); }
     return;
   }
+
   const category = event.target.closest("[data-filter]");
   if (category) {
     filter = category.dataset.filter;
@@ -1361,52 +1349,3 @@ try {
   mode.textContent = "Ошибка запуска: " + (err?.message || err);
 }
 // END OF APP.JS
-
-// Keep generated images inside the Mini App; never navigate to a blob URL.
-function showImageExport(blob, filename, title) {
-  document.querySelector('#image-export-preview')?.remove();
-  const url = URL.createObjectURL(blob);
-  const previousFocus = document.activeElement;
-  const previousOverflow = document.body.style.overflow;
-  const file = new File([blob], filename, {type: blob.type});
-  let canShare = false;
-  try { canShare = !!navigator.share && !!navigator.canShare?.({files:[file]}); } catch {}
-  const mobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent));
-  const overlay = document.createElement('div');
-  overlay.id = 'image-export-preview';
-  overlay.setAttribute('role','dialog'); overlay.setAttribute('aria-modal','true');
-  overlay.setAttribute('aria-label', title);
-  overlay.innerHTML = `<style>
-  #image-export-preview{position:fixed;inset:0;z-index:2147483647;box-sizing:border-box;display:flex;flex-direction:column;gap:10px;padding: max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom));background:#173b31;color:#fff8e9;font:16px/1.4 system-ui,sans-serif;overflow:auto}
-  #image-export-preview *{box-sizing:border-box}
-  #image-export-preview .export-toolbar{flex:none;text-align:center}
-  #image-export-preview h2{font:600 21px/1.2 system-ui,sans-serif;margin:0 0 8px;color:#fff8e9}
-  #image-export-preview p{font:14px/1.4 system-ui,sans-serif;margin:8px 0;color:#fff8e9}
-  #image-export-preview .export-buttons{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
-  #image-export-preview button{font:600 14px/1.2 system-ui,sans-serif;min-height:44px;padding:10px 16px;border:1px solid #d4bd8c;border-radius:24px;background:#fff4dc;color:#173b31;cursor:pointer}
-  #image-export-preview .export-image{flex:1;min-height:80px;display:flex;align-items:center;justify-content:center}
-  #image-export-preview img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;box-shadow:none;border-radius:0;-webkit-touch-callout:default;user-select:auto}
-  #image-export-preview.capture-mode .export-toolbar{display:none}
-  #image-export-preview.capture-mode{padding:0}
-  </style><div class="export-toolbar"><h2></h2><div class="export-buttons">
-  ${canShare ? '<button data-export="share">Поделиться / Сохранить</button>' : ''}
-  ${!mobile ? '<button data-export="download">Скачать файл</button>' : ''}
-  <button data-export="screenshot">Для скриншота</button><button data-export="close">Вернуться</button></div>
-  <p>Если сохранение недоступно: нажмите «Для скриншота» и сделайте снимок экрана. Коснитесь картинки, чтобы вернуть кнопки.</p><p class="export-status" role="status"></p></div><div class="export-image"><img alt="Готовое изображение"></div>`;
-  overlay.querySelector('h2').textContent = title;
-  overlay.querySelector('img').src = url;
-  document.body.append(overlay); document.body.style.overflow='hidden';
-  const status = text => { overlay.querySelector('.export-status').textContent=text; };
-  const close = () => { overlay.remove(); URL.revokeObjectURL(url); document.body.style.overflow=previousOverflow; document.removeEventListener('keydown',onKey); previousFocus?.focus(); };
-  const onKey = e => { if(e.key==='Escape') close(); if(e.key==='Tab'){ const buttons=[...overlay.querySelectorAll('button')];const first=buttons[0],last=buttons[buttons.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}} };
-  document.addEventListener('keydown',onKey);
-  overlay.addEventListener('click',async e=>{
-    if(overlay.classList.contains('capture-mode')){overlay.classList.remove('capture-mode');return;}
-    const action=e.target.closest('button')?.dataset.export;
-    if(action==='close')close();
-    if(action==='screenshot')overlay.classList.add('capture-mode');
-    if(action==='share')try{await navigator.share({files:[file],title});}catch(error){if(error.name!=='AbortError')status('Сохранение недоступно в этом приложении. Используйте «Для скриншота».');}
-    if(action==='download'){const link=document.createElement('a');link.href=url;link.download=filename;document.body.append(link);link.click();link.remove();status('Если загрузка не началась, используйте «Для скриншота».');}
-  });
-  overlay.querySelector('button').focus();
-}
