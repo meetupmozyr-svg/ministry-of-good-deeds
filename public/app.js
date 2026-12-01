@@ -373,6 +373,7 @@ function roundRectPath(ctx, x, y, w, h, r) {
 function loadImageOptional(url) {
   return new Promise(resolve => {
     const img = new Image();
+    img.crossOrigin = "anonymous";
     img.onload = () => resolve(img);
     img.onerror = () => resolve(null);
     img.src = url;
@@ -588,11 +589,27 @@ ctx.fillStyle = "#665b4c";
       ctx.restore();
     }
 
-    const blob = await new Promise((resolve, reject) => canvas.toBlob(
-      value => value ? resolve(value) : reject(new Error("Не удалось создать PNG")), "image/png"));
-    showImageExport(blob, "ministry-pass.png", "Ваш пропуск готов");
-  } catch (error) {
-    toast("Не удалось подготовить пропуск. Попробуйте ещё раз.");
+const dataUrl = canvas.toDataURL("image/png");
+    canvas.toBlob(blob => {
+      if (!blob) {
+        toast("Не удалось сформировать PNG.");
+        return;
+      }
+      try {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "ministry-pass.png";
+        document.body.append(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+      } catch {}
+      openPngModal(dataUrl, blob);
+    }, "image/png");
+  } catch (err) {
+    console.error("PNG export error:", err);
+    toast("Ошибка создания PNG: " + (err.message || err));
   } finally {
     if (btn) btn.disabled = false;
   }
