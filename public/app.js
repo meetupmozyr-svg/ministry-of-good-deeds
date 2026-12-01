@@ -407,13 +407,14 @@ function closePngModal() {
 }
 
 function openPngModal(dataUrl, blob) {
+  const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
   const canShare = typeof navigator.share === "function" && typeof File === "function";
   modal.innerHTML = `<div class="modal-card">
     <h2 id="png-modal-title">Ваш пропуск готов</h2>
-    <img src="${dataUrl}" alt="Пропуск в Министерство добрых дел">
-    <p class="note">На телефоне: нажмите и удерживайте картинку, чтобы сохранить в Фото.</p>
+    <img src="${dataUrl}" alt="Пропуск в Министерство добрых дел" style="user-select:auto;-webkit-user-select:auto;">
+    <p class="note">${isMobile ? "Зажмите картинку пальцем → «Сохранить в Фото», либо нажмите кнопку ниже:" : "Нажмите правой кнопкой на картинку → «Сохранить изображение»."}</p>
     <div class="modal-actions">
-      ${canShare ? '<button type="button" class="button red" id="share-pass-btn">Поделиться / Сохранить</button>' : ""}
+      ${canShare ? '<button type="button" class="button red" id="share-pass-btn">Сохранить в Фото / Поделиться</button>' : ""}
       <button type="button" class="button secondary" id="close-modal-btn">Закрыть</button>
     </div>
   </div>`;
@@ -577,22 +578,27 @@ async function downloadPassPng() {
       ctx.restore();
     }
 
-    const dataUrl = canvas.toDataURL("image/png");
+const dataUrl = canvas.toDataURL("image/png");
     canvas.toBlob(blob => {
       if (!blob) {
         toast("Не удалось сформировать PNG.");
         return;
       }
-      try {
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = "ministry-pass.png";
-        document.body.append(a);
-        a.click();
-        a.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 4000);
-      } catch {}
+      // В обычном браузере на ПК скачиваем файл напрямую, в Telegram — открываем окно сохранения
+      if (!tg?.initData && !/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
+        try {
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = "ministry-pass.png";
+          document.body.append(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 4000);
+          toast("Пропуск сохранён в Загрузки!");
+          return;
+        } catch {}
+      }
       openPngModal(dataUrl, blob);
     }, "image/png");
   } catch (err) {
