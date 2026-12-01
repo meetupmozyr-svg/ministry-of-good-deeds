@@ -762,3 +762,6 @@ input[type=search],input[type=text]{
   .advent-open-num{font-size:1.05rem}
   .advent-day-title{font-size:.66rem}
 }
+.pass-card .pass-name{overflow-wrap:break-word;text-wrap:balance;line-height:1.12}
+.pass-card .pass-name.is-long{font-size:1.42rem}
+.pass-card .pass-name.is-xlong{font-size:1.2rem}
