@@ -334,6 +334,8 @@ function postmarkSvg() {
 
 function passCardHtml() {
   const meta = getRoleMeta(state.title);
+  const nameLen = (state.name || "").trim().length;
+  const nameCls = nameLen > 24 ? " is-xlong" : nameLen > 15 ? " is-long" : "";
   return `
   <article class="pass-card${passBgImg ? " has-pass-bg" : ""}">
     <div class="pass-slot" aria-hidden="true"></div>
@@ -347,7 +349,7 @@ function passCardHtml() {
       </div>
       ${laurelSvg("right")}
     </div>
-    <h2>${esc(state.name)}</h2>
+    <h2 class="pass-name${nameCls}">${esc(state.name)}</h2>
     <span class="rank-ribbon">${esc(meta.emoji)} ${esc(state.title)}</span>
     <p class="pass-role-desc">${esc(meta.desc)}</p>
     <p class="pass-num">${esc(passNumber())}</p>
@@ -376,7 +378,7 @@ function loadImageOptional(url) {
     };
     img.onload = () => finish(img);
     img.onerror = () => finish(null);
-    setTimeout(() => finish(null), 2500);
+    setTimeout(() => finish(null), 8000);
     img.src = url;
   });
 }
@@ -534,22 +536,64 @@ async function downloadPassPng() {
       ctx.fillText(meta.emoji, 450, 505);
     }
 
+    const rawName = (state.name || "Гость").trim().slice(0, 40);
+    let nameLines = [rawName];
+    let nameSize = 56;
     ctx.fillStyle = "#1e3a31";
-    ctx.font = "56px Georgia, serif";
-    ctx.fillText((state.name || "Гость").slice(0, 24), 450, 670);
+    ctx.textAlign = "center";
+    ctx.font = `${nameSize}px Georgia, serif`;
+    while (ctx.measureText(rawName).width > 550 && nameSize > 38) {
+      nameSize -= 2;
+      ctx.font = `${nameSize}px Georgia, serif`;
+    }
+    if (ctx.measureText(rawName).width > 550 && rawName.includes(" ")) {
+      const parts = rawName.split(/\s+/);
+      let bestIdx = 1, bestDiff = Infinity;
+      for (let i = 1; i < parts.length; i++) {
+        const diff = Math.abs(parts.slice(0, i).join(" ").length - parts.slice(i).join(" ").length);
+        if (diff < bestDiff) { bestDiff = diff; bestIdx = i; }
+      }
+      nameLines = [parts.slice(0, bestIdx).join(" "), parts.slice(bestIdx).join(" ")];
+      nameSize = 40;
+      ctx.font = `${nameSize}px Georgia, serif`;
+      while (Math.max(ctx.measureText(nameLines[0]).width, ctx.measureText(nameLines[1]).width) > 550 && nameSize > 24) {
+        nameSize -= 2;
+        ctx.font = `${nameSize}px Georgia, serif`;
+      }
+    } else {
+      while (ctx.measureText(rawName).width > 550 && nameSize > 22) {
+        nameSize -= 2;
+        ctx.font = `${nameSize}px Georgia, serif`;
+      }
+    }
+    const yOff = nameLines.length > 1 ? 20 : 0;
+    if (nameLines.length > 1) {
+      ctx.fillText(nameLines[0], 450, 650);
+      ctx.fillText(nameLines[1], 450, 692);
+    } else {
+      ctx.fillText(nameLines[0], 450, 670);
+    }
 
     ctx.fillStyle = "#9d3443";
-    roundRectPath(ctx, 165, 705, 570, 68, 34);
+    roundRectPath(ctx, 165, 705 + yOff, 570, 68, 34);
     ctx.fill();
 
     ctx.fillStyle = "#fff9ee";
-    ctx.font = "bold 26px sans-serif";
-    ctx.fillText(`${meta.emoji} ${state.title}`, 450, 749);
+    let rankSize = 26;
+    ctx.font = `bold ${rankSize}px sans-serif`;
+    while (ctx.measureText(state.title).width > 450 && rankSize > 18) {
+      rankSize -= 1;
+      ctx.font = `bold ${rankSize}px sans-serif`;
+    }
+    const titleW = ctx.measureText(state.title).width;
+    ctx.textAlign = "center";
+    ctx.fillText(meta.emoji, 450 - titleW / 2 - 14, 748 + yOff);
+    ctx.fillText(state.title, 450 + 16, 748 + yOff);
 
     ctx.fillStyle = "#5f5445";
     ctx.font = "20px Georgia, serif";
     const words = (meta.desc || "").split(" ");
-    let line = "", descY = 812;
+    let line = "", descY = 812 + yOff;
     for (const w of words) {
       const test = line ? line + " " + w : w;
       if (ctx.measureText(test).width > 480) {
@@ -564,7 +608,7 @@ async function downloadPassPng() {
 
     ctx.fillStyle = "#665b4c";
     ctx.font = "bold 26px Georgia, serif";
-    ctx.fillText(passNumber(), 450, Math.max(descY + 44, 915));
+    ctx.fillText(passNumber(), 450, Math.max(descY + 44, 915 + yOff));
 
     ctx.fillStyle = "#665b4c";
     ctx.font = "bold 20px sans-serif";
