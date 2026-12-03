@@ -463,7 +463,15 @@
       </div>
     </div>`;
     modal.hidden = false;
-
+if (open && entry.music && window.MinistryMusic) {
+      modal.querySelector(".modal-card")?.classList.add("advent-modal-wide");
+      const box = modal.querySelector(".advent-modal-scroll") || modal.querySelector(".modal-card");
+      const actions = box?.querySelector(".modal-actions");
+      const wrap = document.createElement("div");
+      wrap.append(window.MinistryMusic.render());
+      if (actions) actions.before(wrap);
+      else box?.append(wrap);
+    }
     const closeAll = () => {
       modal.hidden = true;
       modal.innerHTML = "";
