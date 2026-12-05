@@ -1078,14 +1078,6 @@ function render() {
       )}
 <section class="card-panel">
         <article class="soon">
-          <div class="soon-head"><span class="status">Новогодний интерактив</span>${decorImg("gold-star-ornament", "decor-inline")}</div>
-          <h2>27 подарков</h2>
-          <p>Праздничная коллекция новогодних подарков и сюрпризов к 2027 году — откройте и выберите свой.</p>
-          <div class="actions" style="margin-top:12px">
-            <a class="button red" href="27-podarkov">🎁 Открыть 27 подарков</a>
-          </div>
-        </article>
-        <article class="soon">
           <div class="soon-head"><span class="status">Работает сейчас</span>${decorImg("burgundy-bow", "decor-inline")}</div>
           <h2>Мастерская тёплых открыток</h2>
           <p>Создайте праздничную открытку для учеников и коллег прямо в браузере.</p>
@@ -1115,7 +1107,15 @@ function render() {
         "Бюро добрых дел",
         "Можно подарить не только вещь, но и внимание, время и поддержку."
       )}
-      <section class="card-panel">
+<section class="card-panel">
+        <article class="soon">
+          <div class="soon-head"><span class="status">Новогодний интерактив</span>${decorImg("burgundy-bow", "decor-inline")}</div>
+          <h2>27 подарков</h2>
+          <p>А что, если в этом году ты уже получил гораздо больше, чем думаешь?</p>
+          <div class="actions" style="margin-top:12px">
+            <a class="button red" href="27-podarkov">🎁 Открыть 27 подарков</a>
+          </div>
+        </article>
         <article class="soon">
           <div class="soon-head"><span class="status">Зимняя почта</span>${decorImg("gold-star-ornament", "decor-inline")}</div>
           <h2>Мешок чудес: новогодние предсказания</h2>
