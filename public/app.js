@@ -1076,7 +1076,15 @@ function render() {
         "Мастерская праздника",
         "Новогодние занятия, разминки и активности для ваших учеников."
       )}
-      <section class="card-panel">
+<section class="card-panel">
+        <article class="soon">
+          <div class="soon-head"><span class="status">Новогодний интерактив</span>${decorImg("gold-star-ornament", "decor-inline")}</div>
+          <h2>27 подарков</h2>
+          <p>Праздничная коллекция новогодних подарков и сюрпризов к 2027 году — откройте и выберите свой.</p>
+          <div class="actions" style="margin-top:12px">
+            <a class="button red" href="27-podarkov">🎁 Открыть 27 подарков</a>
+          </div>
+        </article>
         <article class="soon">
           <div class="soon-head"><span class="status">Работает сейчас</span>${decorImg("burgundy-bow", "decor-inline")}</div>
           <h2>Мастерская тёплых открыток</h2>
