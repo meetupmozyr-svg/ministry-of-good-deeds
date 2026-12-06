@@ -817,3 +817,4 @@ input[type=search],input[type=text]{
   .music-intro{grid-template-columns:86px minmax(0,1fr);gap:12px;padding:12px}
   .music-body{padding:8px 12px 14px}
 }
+.advent-modal p{white-space:pre-line}
