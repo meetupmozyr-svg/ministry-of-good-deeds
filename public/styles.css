@@ -818,3 +818,43 @@ input[type=search],input[type=text]{
   .music-body{padding:8px 12px 14px}
 }
 .advent-modal p{white-space:pre-line}
+/* Rodion Digest (Day 8) & Year Review Checklist (Day 9) */
+.rodion-panel,.year-review{margin-top:14px;display:grid;gap:9px;text-align:left}
+.rodion-panel{
+  padding:14px;border-radius:18px;
+  background:rgba(255,252,245,.82);border:1px solid rgba(197,157,98,.48);
+}
+.rodion-panel h3{font-size:1.05rem;color:var(--green)}
+.rodion-credit{font-size:.84rem;color:var(--muted);margin:0 0 4px}
+.rodion-topic{border-top:1px solid rgba(197,157,98,.32);padding:8px 0 2px}
+.rodion-topic>summary,.review-details>summary,.review-examples summary{
+  cursor:pointer;font-weight:700;color:var(--ink);line-height:1.35;
+}
+.rodion-pair{
+  margin-top:8px;padding:10px 12px;border-radius:12px;
+  background:var(--card);border:1px solid rgba(197,157,98,.35);
+}
+.rodion-pair h4{margin:0 0 4px;font-size:.92rem;color:var(--red)}
+.rodion-topic p{margin:4px 0 2px;font-size:.86rem;color:var(--muted);line-height:1.48}
+
+.review-step{
+  display:grid;grid-template-columns:20px minmax(0,1fr);align-items:start;gap:10px;
+  padding:12px;border-radius:16px;background:var(--card);border:1px solid rgba(197,157,98,.45);
+}
+.review-step>input{width:18px;height:18px;margin-top:2px;accent-color:var(--green);cursor:pointer}
+.review-content{padding-top:8px;font-size:.88rem;color:var(--muted);line-height:1.48}
+.review-content p{margin:6px 0}
+.review-list{margin:6px 0 0;padding-left:18px}
+.review-list li{margin:4px 0}
+.review-directions,.review-examples{
+  margin:8px 0;padding:10px 12px;border-radius:12px;
+  background:rgba(247,239,223,.7);border:1px solid rgba(197,157,98,.35);
+}
+.review-directions p,.review-lines p{margin:4px 0;color:var(--ink)}
+.review-examples details{border-top:1px solid rgba(197,157,98,.3);margin-top:7px;padding-top:7px}
+.review-letter{
+  margin:10px 0;padding:12px 14px;border-radius:14px;
+  background:#fff6e2;border:1.5px solid var(--gold);color:var(--ink);
+}
+.review-letter h3{margin:0 0 6px;font-size:1rem;color:var(--red)}
+.review-letter p{margin:4px 0;color:var(--ink)}
