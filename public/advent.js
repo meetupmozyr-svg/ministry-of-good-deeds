@@ -130,21 +130,8 @@
     },
 4: { short: "Плейлист", title: "Новогодний плейлист", dept: "rest", music: true, text: "Послушайте подборку «Christmas with a Twist» и почитайте истории о 14 песнях прямо здесь." },
     7: { short: "Библиотека", title: "Библиотека находок: гид по ресурсам", dept: "lessons", route: "#library", linkLabel: "📖 Открыть Библиотеку находок →", text: "Внутри Министерства собраны 38 проверенных интерактивных сервисов для уроков — от симуляторов по физике и химии до тренажёров языков, математики, кода и игр для дошкольников.\n\n• Как искать: выберите нужный раздел сверху («Языки», «Школьные предметы», «Дошкольникам и младшим», «Для разных уроков») или напишите в поиске предмет, язык или слово «бесплатно».\n• Идея за один клик: нажмите «✨ Случайная находка» над карточками — выпадет один готовый инструмент.\n• Про лицензии: на каждой карточке есть отметка условий («Бесплатно», «Freemium», «Некоммерчески»).\n• Как добавить в «Сохранённое»: нажмите кнопку «Сохранить» на карточке — она станет «✓ Сохранено», а ресурс сразу появится во вкладке «Сохранённое» в нижнем меню." },
-    8: {
-      short: "Фоны",
-      title: "Фоны для видеозвонков",
-      dept: "rest",
-      text: "Скачайте понравившийся фон и добавьте его в настройках видеозвонка. Проверьте, как он выглядит, до начала занятия.",
-      downloads: backgrounds
-    },
-    9: {
-      short: "Находки",
-      title: "Материалы для уроков",
-      dept: "lessons",
-      text: "Собрали 38 проверенных интерактивных ресурсов для занятий вне платформы в Библиотеке находок.",
-      route: "#library",
-      linkLabel: "Открыть Библиотеку находок →"
-    },
+   8: { short: "Психолог", title: "Дайджест ответов психолога на ваши вопросы за год", dept: "rest", rodionAnswers: true, text: "Как выбрать посильную нагрузку, поддержать себя и обсудить границы с учениками? Выберите тему, чтобы прочитать короткий пересказ ответов Родиона." },
+    9: { short: "Итоги года", title: "Чек-лист от методистов: как подвести итоги года с учеником", dept: "lessons", yearReview: true, text: "Конец года — отличный повод оглянуться назад, отметить успехи ученика, вспомнить яркие моменты занятий и вместе наметить планы на следующий год." },
     10: {
       short: "Уроки",
       title: "Новогодние уроки на платформе",
@@ -458,12 +445,19 @@
       </div>
     </div>`;
     modal.hidden = false;
-if (open && entry.music && window.MinistryMusic) {
+const extraNode = open && window.MinistryMusic && entry.music
+      ? window.MinistryMusic.render()
+      : open && window.MinistryExtras && entry.rodionAnswers
+        ? window.MinistryExtras.renderRodion()
+        : open && window.MinistryExtras && entry.yearReview
+          ? window.MinistryExtras.renderYearReview()
+          : null;
+    if (extraNode) {
       modal.querySelector(".modal-card")?.classList.add("advent-modal-wide");
       const box = modal.querySelector(".advent-modal-scroll") || modal.querySelector(".modal-card");
       const actions = box?.querySelector(".modal-actions");
       const wrap = document.createElement("div");
-      wrap.append(window.MinistryMusic.render());
+      wrap.append(extraNode);
       if (actions) actions.before(wrap);
       else box?.append(wrap);
     }
