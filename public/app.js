@@ -15,49 +15,7 @@ const TITLE_KEY = "ministry-pass-title-v1";
 const GATE_KEY = "ministry-gate-open-v1";
 const ONBOARD_KEY = "ministry-pass-onboarded-v1";
 
-const resources = [
-  { id: "tutoriko-lab", title: "Лаборатория Tutoriko", category: "Для разных уроков", tag: "Все предметы", access: "Бесплатно", accessTone: "free", description: "Интерактивные симуляции и тренажёры по математике, физике, биологии, химии, информатике, обществознанию, английскому и русскому.", url: "https://lab.tutoriko.ru/", terms: "Открывается без регистрации. Не путать с платформой Tutoriko для репетиторов (там отдельные тарифы).", termsUrl: "https://lab.tutoriko.ru/" },
-  { id: "neuroom", title: "Нейрум", category: "Для разных уроков", tag: "Подготовка уроков", access: "Freemium", accessTone: "limit", description: "ИИ-помощник учителя: рабочие листы, планы уроков, презентации, контрольные и проверка домашних заданий.", url: "https://neuroom.ru/", terms: "Есть бесплатный тариф с пополняемыми токенами; платные планы от 990 ₽/мес.", termsUrl: "https://neuroom.ru/tariffs/" },
-  { id: "lichess-practice", title: "Lichess Practice", category: "Для разных уроков", tag: "Шахматы", access: "Бесплатно", accessTone: "free", description: "Интерактивные уроки по тактике и базовым шахматным приёмам: матовые конструкции, вилки, связки, эндшпиль.", url: "https://lichess.org/practice", terms: "Бесплатная платформа; раздел Practice подходит для урока и самостоятельной тренировки. Интерфейс на русском.", termsUrl: "https://lichess.org/practice" },
-  { id: "chesstactics", title: "ChessTactics.app", category: "Для разных уроков", tag: "Шахматы", access: "Ограниченный доступ", accessTone: "limit", description: "Анализирует партии с Lichess или Chess.com и показывает пропущенные тактические возможности ученика.", url: "https://chesstactics.app/ru", terms: "Проверьте текущий бесплатный лимит партий на сайте перед рекомендацией ученикам. Интерфейс на русском.", termsUrl: "https://chesstactics.app/ru" },
-
-  { id: "mersibo", title: "Мерсибо", category: "Дошкольникам и младшим", tag: "Дошкольное · речь", access: "Подписка / 10 игр", accessTone: "limit", description: "Развивающие игры для речи, внимания, памяти, логики, чтения и подготовки к школе.", url: "https://mersibo.ru/online-games", terms: "10 игр бесплатно после регистрации; требуется установка приложения «Студия Мерсибо» на компьютер.", termsUrl: "https://mersibo.ru/tariffs" },
-  { id: "teach-your-monster", title: "Teach Your Monster", category: "Дошкольникам и младшим", tag: "Английский · чтение", access: "Бесплатно в браузере", accessTone: "limit", description: "Игровое обучение фонетике, буквам и раннему чтению на английском через игровой маршрут.", url: "https://www.teachyourmonster.org/", terms: "Браузерная версия на компьютере бесплатна после регистрации; мобильные приложения могут быть платными.", termsUrl: "https://help.teachyourmonster.org/en/articles/15925215-can-i-try-your-apps-for-free" },
-  { id: "toy-theater", title: "Toy Theater", category: "Дошкольникам и младшим", tag: "Математика · игры", access: "Бесплатно / членство", accessTone: "limit", description: "Виртуальные инструменты и игры: часы, дроби, числовые модели, фигуры, кости, счёт и головоломки.", url: "https://toytheater.com/", terms: "Основные игры бесплатны; платное членство добавляет настройки для учителя. Интерфейс на английском.", termsUrl: "https://toytheater.com/about/" },
-  { id: "topmarks", title: "Topmarks", category: "Дошкольникам и младшим", tag: "Начальная школа", access: "Бесплатно", accessTone: "free", description: "Браузерные игры для счёта, арифметики, форм, времени, букв и фонетики для коротких разминок.", url: "https://www.topmarks.co.uk/", terms: "Публичные игры доступны бесплатно; интерфейс на английском.", termsUrl: "https://www.topmarks.co.uk/" },
-  { id: "math-learning-center", title: "Math Learning Center", category: "Дошкольникам и младшим", tag: "Математика", access: "Бесплатно", accessTone: "free", description: "Числовая прямая, дроби, геодоска, часы, счётные модели и разрядные блоки в браузере.", url: "https://www.mathlearningcenter.org/apps", terms: "Бесплатные веб-приложения; модели понятны интуитивно, интерфейс на английском.", termsUrl: "https://www.mathlearningcenter.org/apps" },
-
-  { id: "phet", title: "PhET Simulations", category: "Школьные предметы", tag: "Физика · химия · био", access: "Некоммерчески бесплатно", accessTone: "license", description: "Виртуальные эксперименты: электрические цепи, движение, волны, атомы, реакции, дроби.", url: "https://phet.colorado.edu/", terms: "Бесплатно для некоммерческого обучения; для платных уроков нужна проверка лицензии. Есть русский интерфейс.", termsUrl: "https://phet.colorado.edu/en/licensing/" },
-  { id: "python-tutor", title: "Python Tutor", category: "Школьные предметы", tag: "Информатика", access: "Бесплатно", accessTone: "free", description: "Пошаговая визуализация выполнения кода: переменные, циклы, списки, вызовы функций.", url: "https://pythontutor.com/", terms: "Бесплатный веб-инструмент для разбора коротких программ. Интерфейс на английском.", termsUrl: "https://pythontutor.com/" },
-  { id: "codemonkey-cs", title: "CodeMonkey CS Tools", category: "Школьные предметы", tag: "Информатика", access: "Бесплатно", accessTone: "free", description: "Четыре инструмента: сортировки, симулятор логических элементов, структуры данных и поиск.", url: "https://www.codemonkey.com/interactive-cs-tools", terms: "Эти 4 инструмента бесплатны без регистрации; другие курсы CodeMonkey платные.", termsUrl: "https://www.codemonkey.com/interactive-cs-tools" },
-  { id: "ruscorpora", title: "Национальный корпус русского языка", category: "Школьные предметы", tag: "Русский · литература", access: "Бесплатно", accessTone: "free", description: "Конструктор исследовательских заданий: реальное употребление, история и изменение значений слов.", url: "https://education.yandex.ru/projects/culture/ruscorpora", terms: "Бесплатно; лучше всего подходит для средних и старших классов.", termsUrl: "https://education.yandex.ru/projects/culture/ruscorpora" },
-  { id: "polypad", title: "Mathigon Polypad", category: "Школьные предметы", tag: "Математика", access: "Некоммерчески бесплатно", accessTone: "license", description: "Виртуальные манипулятивы: дроби, алгебраические плитки, геометрия, графики и кубики.", url: "https://polypad.amplify.com/", terms: "Бесплатно для некоммерческих образовательных целей; для коммерции нужна лицензия. Есть русский язык.", termsUrl: "https://mathigon.org/faqs" },
-  { id: "geogebra", title: "GeoGebra", category: "Школьные предметы", tag: "Математика · 3D", access: "Некоммерчески бесплатно", accessTone: "license", description: "Интерактивная геометрия, графики, алгебра, статистика и 3D-модели в реальном времени.", url: "https://www.geogebra.org/", terms: "Бесплатно для некоммерческого использования; коммерческое требует отдельной лицензии. Есть русский.", termsUrl: "https://www.geogebra.org/license" },
-  { id: "gapminder", title: "Gapminder", category: "Школьные предметы", tag: "География · экономика", access: "Бесплатно", accessTone: "free", description: "Интерактивные графики по странам и эпохам, а также проект Dollar Street о быте семей по миру.", url: "https://www.gapminder.org/tools/", terms: "Бесплатно онлайн и офлайн; интерфейс на английском.", termsUrl: "https://www.gapminder.org/about/about-gapminder/faq/" },
-  { id: "falstad", title: "Falstad Circuit", category: "Школьные предметы", tag: "Физика · схемы", access: "Бесплатно", accessTone: "free", description: "Симулятор электрических цепей: сборка схем, изменение напряжения, сопротивления и наблюдение тока.", url: "https://www.falstad.com/circuit/", terms: "Бесплатный браузерный симулятор; интерфейс на английском.", termsUrl: "https://www.falstad.com/circuit/" },
-  { id: "chemcollective", title: "ChemCollective", category: "Школьные предметы", tag: "Химия", access: "Бесплатно", accessTone: "free", description: "Виртуальная химическая лаборатория: реактивы, смешивание растворов, концентрации и стехиометрия.", url: "https://chemcollective.org/vlabs", terms: "Бесплатно для преподавателей и учеников; интерфейс на английском.", termsUrl: "https://chemcollective.org/help/FAQ" },
-  { id: "molview", title: "MolView", category: "Школьные предметы", tag: "Химия · 3D", access: "Бесплатно (базово)", accessTone: "free", description: "Рисование структурной формулы и просмотр 3D-модели молекулы для объяснения геометрии веществ.", url: "https://molview.com/", terms: "Основные функции бесплатны; отдельные данные зависят от внешних сервисов. На английском.", termsUrl: "https://molview.com/" },
-
-  { id: "languageguide", title: "LanguageGuide", category: "Языки", tag: "Много языков", access: "Бесплатно", accessTone: "free", description: "Иллюстрированные словари с озвучкой, аудиозаданиями и тренировкой произношения.", url: "https://www.languageguide.org/", terms: "Бесплатно для всех; поддерживает русский и множество иностранных языков.", termsUrl: "https://www.languageguide.org/" },
-  { id: "youglish", title: "YouGlish", category: "Языки", tag: "Произношение", access: "Freemium", accessTone: "limit", description: "Поиск реальных видеороликов, где носители произносят нужное слово или фразу в контексте.", url: "https://youglish.com/", terms: "Есть дневной лимит бесплатных запросов; видео работают через YouTube.", termsUrl: "https://youglish.com/terms" },
-  { id: "forvo", title: "Forvo", category: "Языки", tag: "Произношение", access: "Некоммерчески · лимит", accessTone: "license", description: "Словарь произношения с живыми аудиозаписями носителей для проверки ударения и звучания.", url: "https://forvo.com/", terms: "Бесплатно для личных/академических некоммерческих целей (до 500 запросов/день).", termsUrl: "https://forvo.com/terms-and-conditions/" },
-  { id: "conjuguemos", title: "Conjuguemos", category: "Языки", tag: "Европейские языки", access: "Freemium", accessTone: "limit", description: "Тренажёры грамматики, спряжения глаголов, лексики, аудирования и игры для учеников.", url: "https://www.conjuguemos.com/", terms: "Публичные активности бесплатны; бесплатный план учителя — до 5 активностей и 25 оценок.", termsUrl: "https://conjuguemos.com/auth/pricing" },
-  { id: "skell", title: "SKELL", category: "Языки", tag: "Английский", access: "Бесплатно", accessTone: "free", description: "Корпусный поиск естественных фраз, коллокаций и близких по смыслу слов.", url: "https://skell.sketchengine.eu/", terms: "Упрощённый интерфейс SKELL бесплатен; расширенный Sketch Engine требует подписку.", termsUrl: "https://www.sketchengine.eu/skell/" },
-  { id: "elllo", title: "ELLLO", category: "Языки", tag: "Английский", access: "Бесплатно", accessTone: "free", description: "Библиотека аудио и видео с разными акцентами, транскриптами, словарём и заданиями.", url: "https://elllo.org/", terms: "Основная библиотека уроков бесплатна; интерфейс на английском.", termsUrl: "https://elllo.org/" },
-  { id: "profedeele", title: "ProfeDeELE", category: "Языки", tag: "Испанский", access: "Бесплатные материалы", accessTone: "free", description: "Коллекция заданий по грамматике, лексике, песням, видео и культуре по уровням CEFR.", url: "https://www.profedeele.es/actividades/", terms: "Основная библиотека бесплатна; проверяйте условия отдельных материалов.", termsUrl: "https://www.profedeele.es/actividades/" },
-  { id: "123teachme", title: "123TeachMe", category: "Языки", tag: "Испанский", access: "Базово бесплатно", accessTone: "free", description: "Упражнения по испанской грамматике, спряжению глаголов, лексике и чтению.", url: "https://www.123teachme.com/", terms: "Публичные упражнения бесплатны; на сайте есть реклама.", termsUrl: "https://www.123teachme.com/" },
-  { id: "tv5monde", title: "TV5MONDE", category: "Языки", tag: "Французский", access: "Бесплатно", accessTone: "free", description: "Тысячи заданий для уровней A1–B2 на основе подлинных видеосюжетов и репортажей.", url: "https://apprendre.tv5monde.com/", terms: "Бесплатный ресурс без рекламы.", termsUrl: "https://support-apprendre.tv5monde.com/support/solutions/articles/61000298831-warum-franz%C3%B6sisch-mit-tv5monde-lernen-" },
-  { id: "rfi-francais", title: "RFI – Le français facile", category: "Языки", tag: "Французский", access: "Бесплатно", accessTone: "free", description: "Аутентичные новости, аудио с транскриптами и упражнения для актуальных тем.", url: "https://francaisfacile.rfi.fr/fr/", terms: "Основные учебные материалы доступны бесплатно.", termsUrl: "https://francaisfacile.rfi.fr/fr/" },
-  { id: "dw-nicos-weg", title: "DW – Nicos Weg", category: "Языки", tag: "Немецкий", access: "Бесплатно", accessTone: "free", description: "Сюжетный видеокурс уровней A1–B1 о жизни в Германии с упражнениями и лексикой.", url: "https://learngerman.dw.com/", terms: "Курс предоставляется бесплатно; есть поддержка на русском языке.", termsUrl: "https://learngerman.dw.com/" },
-  { id: "goethe-uebungen", title: "Goethe – Deutsch для dich", category: "Языки", tag: "Немецкий", access: "Бесплатно", accessTone: "free", description: "Более 260 интерактивных упражнений по немецкому для разных уровней и сообщество.", url: "https://www.goethe.de/ins/gb/en/spr/ueb.html", terms: "Бесплатно; для сообщества может понадобиться регистрация.", termsUrl: "https://www.goethe.de/ins/gb/en/spr/ueb.html" },
-  { id: "nhk-japanese", title: "NHK Easy Japanese", category: "Языки", tag: "Японский", access: "Бесплатно", accessTone: "free", description: "Курс для начинающих: короткие видеодиалоги, аудио и фразы для повседневных ситуаций.", url: "https://www.nhk.or.jp/lesson/en/", terms: "Базовый курс бесплатен; есть многоязычная поддержка.", termsUrl: "https://www.nhk.or.jp/lesson/en/" },
-  { id: "kanji-alive", title: "Kanji alive", category: "Языки", tag: "Японский", access: "Бесплатно", accessTone: "free", description: "Поиск кандзи, анимация порядка черт, радикалы и примеры для отработки письма.", url: "https://app.kanjialive.com/", terms: "Веб-приложение бесплатно; при повторном использовании данных действует лицензия CC BY.", termsUrl: "https://kanjialive.com/" },
-  { id: "hanzi-writer", title: "Hanzi Writer", category: "Языки", tag: "Китайский", access: "Бесплатно", accessTone: "free", description: "Анимация порядка черт китайских иероглифов и интерактивная тренировка письма.", url: "https://hanziwriter.org/demo.html", terms: "Демо и open-source библиотека бесплатны.", termsUrl: "https://hanziwriter.org/" },
-  { id: "mandarin-bean", title: "Mandarin Bean", category: "Языки", tag: "Китайский", access: "Freemium", accessTone: "limit", description: "Градуированные тексты: переключение пиньиня, подсказки к словам и озвучка по уровням.", url: "https://mandarinbean.com/", terms: "Базовый доступ бесплатен с ограничениями; полный контент в Premium.", termsUrl: "https://mandarinbean.com/subscription-plan/" },
-  { id: "yee-turkish", title: "Yunus Emre Institute", category: "Языки", tag: "Турецкий", access: "Бесплатно", accessTone: "free", description: "Официальный портал изучения турецкого языка: учебные блоки и видео по уровням.", url: "https://turkce.yee.org.tr/en", terms: "Бесплатный доступ к материалам; для части курсов нужна регистрация.", termsUrl: "https://turkce.yee.org.tr/en" },
-  { id: "yasar-turkish", title: "Yaşar University Turkish", category: "Языки", tag: "Турецкий", access: "Бесплатно", accessTone: "free", description: "Интерактивный курс A1 с видеоуроками и заданиями; есть русские субтитры.", url: "https://turkish.yasar.edu.tr/?l=en", terms: "Обучение доступно бесплатно; основной уровень — A1.", termsUrl: "https://turkish.yasar.edu.tr/?l=en" },
-  { id: "pame-greek", title: "Pame! Modern Greek", category: "Языки", tag: "Греческий", access: "Бесплатно", accessTone: "free", description: "Открытый учебник современного греческого для начинающих: диалоги, аудио и упражнения.", url: "https://pressbooks.cuny.edu/moderngreek1/", terms: "Открытый доступ к электронной книге.", termsUrl: "https://pressbooks.cuny.edu/moderngreek1/" }
-];
+const resources = window.MinistryResources || [];
 
 const entranceRiddle = {
   text: "Оно не боится ни вьюги, ни расстояний, приходит без почты на зимний урок, не прячется в ящик и в яркую бумагу — но дарит крылья и тёплый огонёк. Чем щедрее им делятся, тем больше его становится. Что открывает двери Министерства?",
@@ -162,6 +120,7 @@ let passBgImg = null;
 let passDeskImg = null;
 let gateHint = "";
 let filter = "Все";
+let onlyRf = false;
 let search = "";
 let quizStep = null;
 let quizAnswers = [];
@@ -622,13 +581,12 @@ async function downloadPassPng() {
       ctx.restore();
     }
 
-const dataUrl = canvas.toDataURL("image/png");
+    const dataUrl = canvas.toDataURL("image/png");
     canvas.toBlob(blob => {
       if (!blob) {
         toast("Не удалось сформировать PNG.");
         return;
       }
-      // В обычном браузере на ПК скачиваем файл напрямую, в Telegram — открываем окно сохранения
       if (!tg?.initData && !/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
         try {
           const url = URL.createObjectURL(blob);
@@ -936,7 +894,7 @@ function render() {
           <div class="hero-scrim">
             <span class="eyebrow">Бюро тёплых писем</span>
             <h1>Добро пожаловать,<br>${greetingName}!</h1>
-            <p class="intro">38 проверенных находок для уроков, идеи к празднику и тёплые дела.</p>
+            <p class="intro">${resources.length || 64} полезных ресурса для уроков, идеи к празднику и тёплые дела.</p>
             <div class="hero-actions">
               <a class="button red" href="#map">${ICONS.map} Карта</a>
               <a class="button cream" href="#pass">Мой пропуск</a>
@@ -967,7 +925,7 @@ function render() {
       <div class="room-list">
         <a class="room-card" href="#library">
           <span class="door-mini door-mini-lib" aria-hidden="true"></span>
-          <div class="room-card-body"><h2>Библиотека находок</h2><p>38 проверенных сервисов для уроков</p></div>
+          <div class="room-card-body"><h2>Библиотека находок</h2><p>${resources.length || 64} проверенных сервиса для уроков</p></div>
           <span class="room-arrow" aria-hidden="true">›</span>
         </a>
         <a class="room-card" href="#workshop">
@@ -989,23 +947,34 @@ function render() {
         "library.jpg",
         "Книжные полки, зелёная книга и золотая лампа в библиотеке",
         "Библиотека находок",
-        "38 интерактивных веб-ресурсов по школьным предметам и языкам — с честными заметками о лицензиях.",
+        `${resources.length || 64} интерактивных веб-ресурса по школьным предметам и языкам — с заметками о лицензиях и доступе из РФ.`,
         `<button class="button red" id="open-book">${ICONS.book} Открыть книгу находок</button>`
       )}
       <section class="card-panel" id="catalog">
         <label class="search-label" for="search">Найти ресурс</label>
-        <input id="search" type="search" placeholder="Название, предмет, язык или «бесплатно»" value="${esc(search)}">
+        <input id="search" type="search" placeholder="Название, предмет, язык, «бесплатно» или «РФ»" value="${esc(search)}">
         <div class="filters" aria-label="Разделы библиотеки">
           ${["Все", "Языки", "Школьные предметы", "Дошкольникам и младшим", "Для разных уроков"].map(f => `<button class="filter" data-filter="${esc(f)}" aria-pressed="${filter === f}">${esc(f)}</button>`).join("")}
         </div>
-        <div class="catalog-meta"><span id="result-count"></span><button type="button" class="random-pill" id="random-resource">✨ Случайная находка</button></div>
+        <div class="catalog-meta">
+          <span id="result-count"></span>
+          <div class="catalog-meta-actions">
+            <button type="button" class="random-pill rf-toggle" id="rf-only-btn" aria-pressed="${onlyRf}">Только РФ</button>
+            <button type="button" class="random-pill" id="random-resource">✨ Случайная находка</button>
+          </div>
+        </div>
         <div id="results" class="resource-grid"></div>
-        <div class="license-callout"><strong>О лицензиях:</strong> не все бесплатные сайты разрешают коммерческое использование. У <strong>PhET</strong>, <strong>GeoGebra</strong>, <strong>Mathigon Polypad</strong> и <strong>Forvo</strong> коммерческое применение на платных уроках требует проверки условий.</div>
+        <div class="license-callout"><strong>О лицензиях и доступе:</strong> для регулярных уроков в России удобнее начинать с ресурсов с меткой <strong>«РФ»</strong>. Сервисы с меткой <strong>«Риск доступа в РФ»</strong> (YouTube, Lichess и др.) сохраняйте для учеников из других стран, а для платных занятий проверяйте коммерческие лицензии (например, у <strong>PhET</strong>, <strong>GeoGebra</strong>, <strong>Mathigon Polypad</strong> и <strong>Forvo</strong>).</div>
       </section>
     </div>`;
     renderResults();
     document.querySelector("#search").addEventListener("input", e => {
       search = e.target.value;
+      renderResults();
+    });
+    document.querySelector("#rf-only-btn").addEventListener("click", e => {
+      onlyRf = !onlyRf;
+      e.currentTarget.setAttribute("aria-pressed", String(onlyRf));
       renderResults();
     });
     document.querySelector("#open-book").addEventListener("click", () => {
@@ -1018,12 +987,13 @@ function render() {
       input.focus({ preventScroll: true });
     });
     document.querySelector("#random-resource").addEventListener("click", () => {
-      const r = resources[Math.floor(Math.random() * resources.length)];
+      const pool = onlyRf ? resources.filter(r => r.region === "ru") : resources;
+      const r = pool[Math.floor(Math.random() * pool.length)];
       if (!r) return;
       modal.innerHTML = `<div class="modal-card advent-modal">
         <button type="button" class="modal-close" id="close-rand-x" aria-label="Закрыть">×</button>
         <div class="advent-modal-scroll">
-          <span class="eyebrow-dark">${esc(r.tag)} · ${esc(r.access)}</span>
+          <span class="eyebrow-dark">${esc(r.tag)} · ${esc(r.access)}${r.regionLabel ? ` · ${esc(r.regionLabel)}` : ""}</span>
           <h2 id="png-modal-title" style="margin-top:6px">${esc(r.title)}</h2>
           <p style="margin-top:12px;text-align:left">${esc(r.description)}</p>
           <p class="terms" style="margin-top:10px;text-align:left">${esc(r.terms)}</p>
@@ -1076,7 +1046,7 @@ function render() {
         "Мастерская праздника",
         "Новогодние занятия, разминки и активности для ваших учеников."
       )}
-<section class="card-panel">
+      <section class="card-panel">
         <article class="soon">
           <div class="soon-head"><span class="status">Работает сейчас</span>${decorImg("burgundy-bow", "decor-inline")}</div>
           <h2>Мастерская тёплых открыток</h2>
@@ -1107,11 +1077,11 @@ function render() {
         "Бюро добрых дел",
         "Можно подарить не только вещь, но и внимание, время и поддержку."
       )}
-<section class="card-panel">
+      <section class="card-panel">
         <article class="soon">
           <div class="soon-head"><span class="status">Новогодний интерактив</span>${decorImg("burgundy-bow", "decor-inline")}</div>
           <h2>27 подарков</h2>
-          <p>А что, если в этом году ты уже получил гораздо больше, чем думаешь?</p>
+          <p>Праздничная коллекция новогодних подарков и сюрпризов к 2027 году — откройте и выберите свой.</p>
           <div class="actions" style="margin-top:12px">
             <a class="button red" href="27-podarkov">🎁 Открыть 27 подарков</a>
           </div>
@@ -1166,6 +1136,7 @@ function card(r, savedOnly = false) {
     <div class="resource-meta">
       <span class="tag">${esc(r.tag)}</span>
       <span class="access-badge ${esc(r.accessTone)}">${esc(r.access)}</span>
+      ${r.regionLabel ? `<span class="region-badge ${esc(r.region)}">${esc(r.regionLabel)}</span>` : ""}
     </div>
     <h3>${esc(r.title)}</h3>
     <p>${esc(r.description)}</p>
@@ -1192,8 +1163,9 @@ function renderResults(savedOnly = false) {
   const query = search.trim().toLocaleLowerCase("ru-RU");
   const list = resources.filter(r =>
     (!savedOnly || state.saved.includes(r.id)) &&
+    (savedOnly || !onlyRf || r.region === "ru") &&
     (savedOnly || filter === "Все" || r.category === filter) &&
-    (savedOnly || !query || `${r.title} ${r.description} ${r.tag} ${r.access} ${r.terms}`.toLocaleLowerCase("ru-RU").includes(query))
+    (savedOnly || !query || `${r.title} ${r.description} ${r.tag} ${r.access} ${r.regionLabel || ""} ${r.terms}`.toLocaleLowerCase("ru-RU").includes(query))
   );
 
   const countEl = document.querySelector("#result-count");
@@ -1201,7 +1173,7 @@ function renderResults(savedOnly = false) {
 
   target.innerHTML = list.length
     ? list.map(r => card(r, savedOnly)).join("")
-    : `<div class="empty"><h2>${savedOnly ? "Пока ни одной находки" : "Ничего не нашлось"}</h2><p>${savedOnly ? "Загляните в библиотеку и сохраните то, что пригодится на уроках." : "Попробуйте изменить запрос или выбрать раздел «Все»."}</p>${savedOnly ? '<div class="actions"><a class="button" href="#library">В библиотеку</a></div>' : ""}</div>`;
+    : `<div class="empty"><h2>${savedOnly ? "Пока ни одной находки" : "Ничего не нашлось"}</h2><p>${savedOnly ? "Загляните в библиотеку и сохраните то, что пригодится на уроках." : "Попробуйте изменить запрос, отключить «Только РФ» или выбрать раздел «Все»."}</p>${savedOnly ? '<div class="actions"><a class="button" href="#library">В библиотеку</a></div>' : ""}</div>`;
 }
 
 function bindActions() {
