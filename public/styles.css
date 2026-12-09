@@ -865,3 +865,41 @@ input[type=search],input[type=text]{
 .region-badge.intl{background:#eef1f6;color:#3d4d63;border-color:#d4dce8}
 .region-badge.risk{background:#fdebe8;color:#8f2b22;border-color:#f0c2ba}
 .region-badge.check{background:#fbf0d9;color:#7a5314;border-color:#e5cb95}
+/* Lesson Digest (Day 10) & 100 Wishes (Day 11) */
+.lesson-digest,.wish-practice{margin-top:14px;text-align:left;color:var(--muted);font-size:.88rem;line-height:1.48}
+.lesson-digest details,.wish-list,.wish-list details{
+  border:1px solid rgba(197,157,98,.45);border-radius:14px;background:var(--card);margin-bottom:8px;overflow:hidden;
+}
+.lesson-digest summary,.wish-list summary{
+  padding:11px 13px;font-weight:700;color:var(--ink);cursor:pointer;list-style-position:inside;
+}
+.lesson-digest details[open]>summary,.wish-list details[open]>summary{border-bottom:1px solid rgba(197,157,98,.28)}
+.lesson-body{padding:6px 13px 12px;overflow-wrap:anywhere}
+.lesson-body h3{margin:12px 0 4px;font-size:.98rem;color:var(--red)}
+.lesson-body p{margin:6px 0}
+.lesson-body ul{margin:6px 0;padding-left:18px}
+.lesson-body li+li{margin-top:4px}
+.lesson-body a{display:inline-block;margin-top:6px;color:var(--green);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.lesson-path,.lesson-deadline{padding:8px 10px;border-radius:10px;margin:8px 0;color:var(--ink)}
+.lesson-path{background:#eaf2ed;border:1px solid #c3dacb}
+.lesson-deadline{background:#fff3d6;border:1px solid #e7c985;color:#5e3e12}
+
+.wish-practice h3{margin:14px 0 6px;font-size:1.05rem;color:var(--green)}
+.wish-practice p,.wish-practice ol{margin:8px 0}
+.wish-practice ol{padding-left:20px}
+.wish-practice li+li{margin-top:5px}
+.wish-meta,.wish-smart{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.wish-meta span,.wish-smart span{padding:4px 10px;border-radius:999px;background:#f4e9d3;color:var(--ink);font-size:.8rem;border:1px solid rgba(197,157,98,.4)}
+.wish-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+.wish-groups div{padding:9px 11px;border:1px solid rgba(197,157,98,.42);border-radius:12px;background:var(--card)}
+.wish-groups strong{display:block;color:var(--red);font-size:1.25rem;font-family:Georgia,serif}
+.wish-practice blockquote,.wish-tip{margin:10px 0;padding:10px 12px;border-radius:12px;background:#fff7e4;border:1px solid rgba(197,157,98,.45);color:var(--ink)}
+.wish-list{padding:0 12px 12px;background:rgba(247,239,223,.7)}
+.wish-list>summary{padding-inline:0}
+.wish-list details{padding:0 10px 10px;margin-top:8px}
+.wish-list details>summary{padding-inline:0}
+.wish-item{display:grid;grid-template-columns:26px minmax(0,1fr) 20px;gap:8px;align-items:center;margin-top:6px}
+.wish-item span{font-size:.78rem;font-weight:700;color:var(--muted);text-align:right}
+.wish-item input[type=text]{min-width:0;width:100%;padding:7px 10px;border:1px solid rgba(173,135,80,.5);border-radius:8px;background:#fffdf8;color:var(--ink);font-size:.88rem}
+.wish-item input[type=checkbox]{width:18px;height:18px;accent-color:var(--green);cursor:pointer}
+.wish-list textarea{width:100%;min-height:110px;margin-top:8px;border-radius:10px;border:1px solid var(--gold);padding:8px;font:inherit}
