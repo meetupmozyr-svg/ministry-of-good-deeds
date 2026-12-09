@@ -47,7 +47,7 @@
     [7, "15:00", "SkySpeak French with Anastasiia Rybakova · A1–B1", "Les cadeaux", "https://skymeet.ru/vk.ru/call/join/nxQIn3noBFw7ux8qUzRaumU0w_LGl_0-X-aC8VhD_MY"],
     [8, "11:00", "Учительская с Надей Тажиной", "Планирование января: как мягко вернуть учеников в ритм после каникул", "https://skymeet.ru/vk.ru/call/join/8WerkOZ-CjkkF1RS9aEJSwmwLSntVRUKyqYC-T2i_5Q?utm_source=vk"],
     [16, "13:00", "Книжный клуб", "Нехудожественная литература", "https://skymeet.ru/vk.ru/call/join/PTx_W2CgG4eMPfqeKQWzdyzSrde62u3GhG1RkabBLWc"],
-    [16, "17:00", "Teachers Breakroom with Anastasia Rybakova", "Managing Holiday Season: Practical Self-Care"],
+    [16, "17:00", "Teachers Breakroom with Anastasia Rybakova", "Managing Holiday Season: Practical Self-Care", "https://skymeet.ru/vk.ru/call/join/8JsYp_skyXX3mG1Pc7E5izpmMcJUL-Vp_EMP5w6SuFE"],
     [18, "15:00–16:30", "Финал ЧГК", "", "https://skymeet.ru/skyeng.ru/go/max"],
     [20, "13:00", "Учительская с Надей Тажиной", "Тематический урок или нет? Как создать интересный рождественский урок для разных уровней?", "https://skymeet.ru/vk.ru/call/join/g6VjjFcTdQ75U0K9fl1-yIB7RBVuN-8h-f_6ZtVWeXw?utm_source=vk"],
     [21, "15:00", "SkySpeak French with Anastasiia Rybakova · A1–B1", "Les décorations et l’ambiance des fêtes", "https://skymeet.ru/vk.ru/call/join/nxQIn3noBFw7ux8qUzRaumU0w_LGl_0-X-aC8VhD_MY"],
@@ -132,13 +132,8 @@
     7: { short: "Библиотека", title: "Библиотека находок: гид по ресурсам", dept: "lessons", route: "#library", linkLabel: "📖 Открыть Библиотеку находок →", text: "Внутри Министерства собраны 38 проверенных интерактивных сервисов для уроков — от симуляторов по физике и химии до тренажёров языков, математики, кода и игр для дошкольников.\n\n• Как искать: выберите нужный раздел сверху («Языки», «Школьные предметы», «Дошкольникам и младшим», «Для разных уроков») или напишите в поиске предмет, язык или слово «бесплатно».\n• Идея за один клик: нажмите «✨ Случайная находка» над карточками — выпадет один готовый инструмент.\n• Про лицензии: на каждой карточке есть отметка условий («Бесплатно», «Freemium», «Некоммерчески»).\n• Как добавить в «Сохранённое»: нажмите кнопку «Сохранить» на карточке — она станет «✓ Сохранено», а ресурс сразу появится во вкладке «Сохранённое» в нижнем меню." },
    8: { short: "Психолог", title: "Дайджест ответов психолога на ваши вопросы за год", dept: "rest", rodionAnswers: true, text: "Как выбрать посильную нагрузку, поддержать себя и обсудить границы с учениками? Выберите тему, чтобы прочитать короткий пересказ ответов Родиона." },
     9: { short: "Итоги года", title: "Чек-лист от методистов: как подвести итоги года с учеником", dept: "lessons", yearReview: true, text: "Конец года — отличный повод оглянуться назад, отметить успехи ученика, вспомнить яркие моменты занятий и вместе наметить планы на следующий год." },
-    10: {
-      short: "Уроки",
-      title: "Новогодние уроки на платформе",
-      dept: "lessons",
-      text: "Новогодние и рождественские уроки прошлых лет можно найти в каталоге на платформе. Ссылки на новые уроки пока уточняются."
-    },
-   11: { short: "27 подарков", title: "27 подарков жизни", dept: "rest", route: "27-podarkov", linkLabel: "✨ Зажечь первый огонёк", text: "Что в этом году согревало вас, хотя вы редко об этом задумывались? В этой новогодней истории привычные вещи становятся поводами для благодарности. Выполняйте небольшие задания, зажигайте огни на ёлке и соберите свою открытку." },
+  10: { short: "Уроки", title: "Новогодние уроки и материалы на платформе", dept: "lessons", lessonDigest: true, text: "Праздничные уроки, разминки, квизы и челленджи для преподавателей разных направлений — готовы к занятиям в декабре." },
+    11: { short: "100 желаний", title: "100 желаний", dept: "rest", wishPractice: true, text: "Практика, которую психологи часто дают клиентам: за один вечер выписать сто желаний на год. Получается не просто вишлист, а маяк — список, который показывает, чего вы на самом деле хотите." },
     14: {
       short: "Заметка",
       title: "Заметка ученику",
@@ -163,12 +158,7 @@
       dept: "rest",
       text: "Здесь запланированы рекомендации психологов о том, как мягко завершить год. Ссылка пока уточняется."
     },
-    17: {
-      short: "Анонс",
-      title: "Анонс итоговой встречи",
-      dept: "words",
-      text: "Итоговая встреча — повод поблагодарить друг друга и вспомнить, что получилось за год. Дату, время и формат ещё согласовывают."
-    },
+   17: { short: "27 подарков", title: "27 подарков жизни", dept: "rest", route: "27-podarkov", linkLabel: "✨ Зажечь первый огонёк", text: "Что в этом году согревало вас, хотя вы редко об этом задумывались? В этой новогодней истории привычные вещи становятся поводами для благодарности. Выполняйте небольшие задания, зажигайте огни на ёлке и соберите свою открытку." },
     18: {
       short: "Добро",
       title: "Благотворительная подборка",
@@ -446,7 +436,11 @@ const extraNode = open && window.MinistryMusic && entry.music
         ? window.MinistryExtras.renderRodion()
         : open && window.MinistryExtras && entry.yearReview
           ? window.MinistryExtras.renderYearReview()
-          : null;
+          : open && window.MinistryExtras && entry.lessonDigest
+            ? window.MinistryExtras.renderLessonDigest()
+            : open && window.MinistryExtras && entry.wishPractice
+              ? window.MinistryExtras.renderWishPractice()
+              : null;
     if (extraNode) {
       modal.querySelector(".modal-card")?.classList.add("advent-modal-wide");
       const box = modal.querySelector(".advent-modal-scroll") || modal.querySelector(".modal-card");
