@@ -7,6 +7,12 @@
     return node;
   };
 
+  function makeDetails(title, cls = "") {
+    const d = el("details", cls);
+    d.append(el("summary", "", title));
+    return d;
+  }
+
   const rodionTopics = [
     ["Выгорание и восстановление", [
       ["Можно ли оценивать себя по числу уроков?", "У одинаковой нагрузки бывает разная цена. Посмотрите, остаются ли силы после занятий и получается ли восстанавливаться. Подумайте, что для вас значит хорошо провести урок и при каком темпе получается сохранять внимание к ученику."]
@@ -28,7 +34,7 @@
       ["Что стоит за неудобством от чаевых?", "В реакции могут быть вопросы о достоинстве профессии и отношениях с учениками. Полезно разделить свои чувства и вопросы к самому формату, а последние обсудить с теми, кто его развивает."]
     ]],
     ["Профессиональная уверенность", [
-      ["Что, если на уроке не удалось сразу вспомнить слово?", "Попробуйте отделить конкретную заминку от оценки всего своего опыта. Слово может быть «на кончике языка» и у опытного преподавателя. Заметьте, какое чувство возникает в этот момент и чего вы от себя ждёте."]
+      ["Что, если на уроке не удалось сразу вспомнить слово?", "Попробуйте отделить конкретную заминку от оценки всего своего опыта. Слово может быть «на кончике языка» и у опытного преподавателя. Заметьте, какое чувство возникает в этот момент и чего вы от себя ждете."]
     ]],
     ["Сотрудничество и опора", [
       ["Что делать, если кажется, что ваш вклад не замечают?", "Отметьте, в каких ситуациях возникает это ощущение. Возможно, вам не хватает диалога, признания вклада или уважения к вашим ограничениям. Даже если менять формат сотрудничества сейчас сложно, можно искать поддержку и обсуждать конкретные ситуации."]
@@ -107,6 +113,119 @@
     ]]
   ];
 
+  const lessonDigest = [
+    ["Компьютерные курсы", [
+      ["heading", "«Снежный код»: новогодний творческий челлендж"],
+      ["p", "10 декабря в SkyHub стартует челлендж «Снежный код: новогодняя мастерская». Ученики смогут создавать цифровые проекты на новогоднюю тематику, публиковать их в SkyHub и побороться за призы."],
+      ["deadline", "Приём проектов — до 10 января 2027 года включительно."],
+      ["p", "Для подготовки к челленджу создан специальный урок по направлениям: Scratch, Minecraft, Roblox, веб-разработка, Python, «Блоксели» и Unity. Участвовать могут ученики любых направлений."],
+      ["path", "Компьютерные курсы → Фундамент для будущего → Снежный код 2026 → Новогодний челлендж «Снежный код»."],
+      ["link", ["Подробнее о SkyHub и публикации проектов", "https://helpcenter.skyeng.ru/article/2504"]],
+      ["heading", "Новогодний квиз «Дед Мороз и нейросетевой переполох»"],
+      ["p", "С 11 декабря будет доступен квиз, в котором ученикам предстоит устранить последствия сбоя нейросети в мастерской Деда Мороза."],
+      ["list", [["Продолжительность — 10–15 минут."], ["Возрастные группы — 6–8, 9–12 и 13+ лет."], ["Подходит для преподавателей всех направлений."]]],
+      ["path", "Компьютерные курсы → Фундамент для будущего → Новогодний квиз: Дед Мороз и нейросетевой переполох."]
+    ]],
+    ["Русский язык и математика", [
+      ["p", "В каталогах появился раздел «Тематическое» с дополнительными материалами:"],
+      ["list", [["новогодние загадки и задания на внимательность;"], ["праздничные рефлексии для начальной школы и подростков;"], ["подарки для учеников 1–5 классов — 3D-распечатки."]]],
+      ["p", "В течение декабря добавятся задания на внимательность, детские комиксы, пазлы и новые подарки."],
+      ["path", "Русский язык / Математика → Тематическое."]
+    ]],
+    ["Английский язык", [
+      ["p", "Подготовили 8 новых уроков для уровней Elementary — Upper-Intermediate: разговорная практика, необычные истории и творческие задания."],
+      ["heading", "Новогодние уроки"],
+      ["list", [
+        ["Elementary — The Party Went Wrong!", "Спасаем вечеринку, практикуем Past Simple и учимся решать проблемы."],
+        ["Pre-Intermediate — The Best Party I Almost Missed.", "Обсуждаем личный опыт и придумываем альтернативный финал истории."],
+        ["Intermediate — Plot Twist: This Year Might Be Amazing!", "Делимся историями о приятных сюрпризах и придумываем позитивные сценарии."],
+        ["Upper-Intermediate — What If Your Best Year Is the One You Never Planned?", "Обсуждаем спонтанность, планы и неожиданные возможности."]
+      ]],
+      ["heading", "Рождественские уроки"],
+      ["list", [
+        ["Elementary — Where Is Santa?", "Ищем Санту, практикуем описание людей и мест."],
+        ["Pre-Intermediate — Santa Needs a Day Off!", "Придумываем отдых для Санты и обсуждаем любимые способы отдыха."],
+        ["Intermediate — Christmas at Grandma's: Cozy or Crazy?", "Обсуждаем семейные традиции и неловкие праздничные ситуации."],
+        ["Upper-Intermediate — The Christmas We See Online vs. The One We Actually Have.", "Сравниваем ожидания с реальностью и создаём антирекламу идеального праздника."]
+      ]],
+      ["path", "Holidays → нужный уровень."]
+    ]],
+    ["Испанский язык", [
+      ["p", "Для уровней A1–B2 доступны уроки о новогодних и рождественских традициях:"],
+      ["list", [["Navidad y Nochevieja;"], ["Nochebuena y Navidad;"], ["Lotería de Navidad."]]],
+      ["p", "Для разминок подготовили адвент-календарь La caja mágica de Navidad y Año Nuevo."],
+      ["path", "разделы «Праздники» и «Разминки» → нужный уровень."]
+    ]],
+    ["Французский язык", [
+      ["p", "Для уровней A1–B2 доступны уроки о праздничных традициях Франции, России и других стран:"],
+      ["list", [["Noël en France;"], ["Traditions de Noël;"], ["Nouvel An 2026;"], ["Noël et Nouvel An en France et en Russie."]]],
+      ["p", "Для уровней A1–A2 и B1–B2 подготовили подборки разминок Recueil d’échauffements pour le Nouvel An."],
+      ["path", "Fêtes → нужный уровень."]
+    ]],
+    ["Немецкий язык", [
+      ["p", "Для уровней A1–B2 подготовили новые уроки о Рождестве, Сочельнике и новогодней ночи:"],
+      ["list", [["Weihnachten;"], ["Silvester;"], ["Heiligabend und Weihnachten;"], ["Silvesternacht."]]],
+      ["p", "Для разминок доступны адвент-календари Adventskalender: Aufwärmbox, а в каталоге есть уроки о подготовке, подарках и психологии праздника."],
+      ["path", "раздел «Праздники» → нужный уровень."]
+    ]],
+    ["Итальянский язык", [
+      ["p", "Для уровней A1–B2 доступны праздничные уроки:"],
+      ["list", [["Capodanno;"], ["Capodanno e Natale;"], ["Capodanno e Natale in Italia."]]],
+      ["p", "Для разминок — подборки Capodanno Warm-Up Box и Raccolta di attività di riscaldamento di Capodanno."],
+      ["path", "разделы «Праздники» и «Разминки» → нужный уровень."]
+    ]],
+    ["Японский язык", [
+      ["p", "Праздничные материалы доступны для уровней:"],
+      ["list", [["Beginner и A1 (N5) — уроки о Рождестве и Новом годе;"], ["A2 (N4), B1 (N3) и B2 (N2) — о японских новогодних традициях и песнях."]]],
+      ["p", "Для A2 (N4) и B1 (N3) доступны адвент-подборки New Year Advent box."],
+      ["path", "Holidays → нужный уровень."]
+    ]],
+    ["Китайский язык", [
+      ["p", "Для уровней Beginner, Elementary и Intermediate подготовили праздничные уроки 新年快乐！ («С Новым годом!») — от HSK 1–2 до HSK 5–6."],
+      ["p", "На всех трёх уровнях доступен адвент-календарь 中文新年倒计时日历 с тематическими заданиями."],
+      ["path", "节日 («Праздники») → нужный уровень."]
+    ]],
+    ["Португальский, турецкий и греческий языки", [
+      ["p", "Можно использовать праздничные уроки и карточки для разминок, подготовленные в прошлом году."]
+    ]]
+  ];
+  const lessonDigestClosing = [
+    "Выбирайте материалы с учётом возраста, уровня и интересов учеников — для тематических уроков или отдельных этапов занятия.",
+    "Интересных вам уроков! 🎄"
+  ];
+
+  const wishGroups = [
+    ["Серьёзные и материальные цели", 30],
+    ["Только про меня", 30],
+    ["Впечатления", 30],
+    ["На удачу", 10]
+  ];
+
+  const wishInstructions = `
+    <div class="wish-meta"><span>~2 часа</span><span>тетрадь и ручка</span><span>можно с друзьями</span></div>
+    <h3>Главное правило — КИДЗО</h3>
+    <p>Каждое желание формулируем по SMART, только по-русски:</p>
+    <div class="wish-smart"><span><b>К</b>онкретное</span><span><b>И</b>змеримое</span><span><b>Д</b>остижимое</span><span><b>З</b>начимое</span><span><b>О</b>граниченное во времени</span></div>
+    <p>Не «больше путешествовать», а «съездить на море в сентябре на 10 дней». Не «читать», а «прочитать 12 книг к декабрю».</p>
+    <h3>Как выполнять</h3>
+    <p>Возьмите тетрадь на 4 страницы. Сначала на каждой напишите заголовок и пронумеруйте строки — только цифры:</p>
+    <div class="wish-groups">
+      <div><strong>30</strong><span>серьёзные и материальные цели</span></div>
+      <div><strong>30</strong><span>только про вас: привычки и обучение</span></div>
+      <div><strong>30</strong><span>впечатления</span></div>
+      <div><strong>10</strong><span>на удачу — самые смелые и безумные</span></div>
+    </div>
+    <ol>
+      <li>Начните с первой страницы. Первые 8–10 пойдут легко, дальше придётся подумать.</li>
+      <li>Мозг «заскрипел» — переходите на следующую страницу. Так по кругу, пока все четыре не заполнятся.</li>
+      <li>Последняя страница — «на удачу»: хоть полёт на Марс. Ограничений нет.</li>
+      <li>Закройте тетрадь и уберите на полку.</li>
+      <li>Через месяц откройте: часть желаний уже сбудется — вычеркните их и впишите новые.</li>
+    </ol>
+    <blockquote>Так у вас всегда будет нескончаемый вишлист и ориентир, чего вы на самом деле хотите.</blockquote>
+    <div class="wish-tip"><b>Совет.</b> Соберите друзей, сделайте бутерброды и чай — вместе пишется веселее, а чужие идеи подсказывают свои.</div>
+  `;
+
   const CHECKS_KEY = "mdd-advent-2026-review-checks";
   const checks = new Set();
   try {
@@ -114,12 +233,6 @@
       if (Number.isInteger(s) && s >= 1 && s <= 5) checks.add(s);
     }
   } catch {}
-
-  function makeDetails(title, cls = "") {
-    const d = el("details", cls);
-    d.append(el("summary", "", title));
-    return d;
-  }
 
   window.MinistryExtras = {
     renderRodion() {
@@ -161,7 +274,6 @@
           else checks.delete(num);
           try { localStorage.setItem(CHECKS_KEY, JSON.stringify([...checks])); } catch {}
         });
-
         const details = makeDetails(step[0], "review-details");
         const content = el("div", "review-content");
         for (const [type, val] of step[1]) {
@@ -194,6 +306,121 @@
         list.append(block);
       });
       return list;
+    },
+
+    renderLessonDigest() {
+      const panel = el("div", "lesson-digest");
+      for (const [subject, blocks] of lessonDigest) {
+        const details = makeDetails(subject);
+        const body = el("div", "lesson-body");
+        for (const [kind, value] of blocks) {
+          if (kind === "list") {
+            const ul = el("ul");
+            for (const [title, desc] of value) {
+              const li = el("li");
+              if (desc) li.append(el("strong", "", title), document.createTextNode(" " + desc));
+              else li.textContent = title;
+              ul.append(li);
+            }
+            body.append(ul);
+          } else if (kind === "link") {
+            const a = el("a", "", value[0] + " ↗");
+            a.href = value[1];
+            a.target = "_blank";
+            a.rel = "noopener noreferrer";
+            body.append(a);
+          } else {
+            const line = el(kind === "heading" ? "h3" : "p");
+            if (kind === "path") {
+              line.className = "lesson-path";
+              line.append(el("strong", "", "Где найти:"), document.createTextNode(" " + value));
+            } else if (kind === "deadline") {
+              line.className = "lesson-deadline";
+              line.append(el("strong", "", value));
+            } else line.textContent = value;
+            body.append(line);
+          }
+        }
+        details.append(body);
+        panel.append(details);
+      }
+      for (const line of lessonDigestClosing) panel.append(el("p", "", line));
+      return panel;
+    },
+
+    renderWishPractice() {
+      const panel = el("div", "wish-practice");
+      panel.innerHTML = wishInstructions;
+      const list = makeDetails("Открыть мой список 100 желаний", "wish-list");
+      const storageKey = "mdd-advent-2026-wishes";
+      let saved;
+      try { saved = JSON.parse(localStorage.getItem(storageKey) || "[]"); } catch {}
+      const values = Array.from({ length: 100 }, (_, i) => {
+        const item = Array.isArray(saved) && saved[i];
+        return { text: typeof item?.text === "string" ? item.text : "", done: item?.done === true };
+      });
+      const status = el("p", "note", "Список сохраняется в этом браузере.");
+      status.setAttribute("role", "status");
+      const update = () => {
+        try { localStorage.setItem(storageKey, JSON.stringify(values)); }
+        catch { status.textContent = "Браузер не даёт сохранить список. Скопируйте его перед уходом."; }
+      };
+      const exportText = el("textarea");
+      exportText.setAttribute("aria-label", "Текст списка желаний");
+      exportText.readOnly = true;
+      exportText.hidden = true;
+
+      const copyBtn = el("button", "button secondary", "Скопировать список");
+      copyBtn.type = "button";
+      copyBtn.addEventListener("click", async () => {
+        let idx = 0;
+        const sections = wishGroups.map(([title, count]) => {
+          const lines = values.slice(idx, idx + count).map(({ text, done }, row) =>
+            `${row + 1}. ${done ? "✓ " : ""}${text}`
+          );
+          idx += count;
+          return [title, ...lines].join("\n");
+        });
+        const text = sections.join("\n\n");
+        try {
+          await navigator.clipboard.writeText(text);
+          exportText.hidden = true;
+          status.textContent = "Список скопирован!";
+        } catch {
+          exportText.value = text;
+          exportText.hidden = false;
+          exportText.focus();
+          exportText.select();
+          status.textContent = "Выделили текст ниже — скопируйте вручную.";
+        }
+      });
+
+      list.append(status, copyBtn, exportText);
+      let idx = 0;
+      for (const [title, count] of wishGroups) {
+        const group = makeDetails(title);
+        for (let row = 1; row <= count; row++) {
+          const rec = values[idx++];
+          const item = el("div", "wish-item");
+          const field = el("input");
+          field.type = "text";
+          field.autocomplete = "off";
+          field.value = rec.text;
+          field.placeholder = "Желание " + row;
+          field.setAttribute("aria-label", `${title}, желание ${row}`);
+          field.addEventListener("input", () => { rec.text = field.value; update(); });
+          const done = el("input");
+          done.type = "checkbox";
+          done.checked = rec.done;
+          done.setAttribute("aria-label", `${title}, желание ${row} сбылось`);
+          done.addEventListener("change", () => { rec.done = done.checked; update(); });
+          item.append(el("span", "", String(row)), field, done);
+          group.append(item);
+        }
+        list.append(group);
+      }
+      panel.append(list);
+      return panel;
     }
   };
 })();
