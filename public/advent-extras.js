@@ -449,8 +449,34 @@
           btn.textContent = "✨ Открыть практики (7 способов)";
         }
       });
-      wrap.append(btn, status);
+     wrap.append(btn, status);
       return wrap;
+    },
+
+    renderMatinee(url) {
+      const agenda = [
+        ["🎁", "Розыгрыши призов", "Вдруг именно вам улыбнётся новогодняя удача!"],
+        ["🎉", "Викторины", "Проверим, насколько хорошо мы знаем друг друга и помним, что происходило в этом году."],
+        ["✨", "Итоги года", "Вспомним, что нам удалось, чем можно гордиться и за что хочется сказать друг другу спасибо."],
+        ["🥳", "Праздничное настроение", "Будем общаться, смеяться и знакомиться поближе."]
+      ];
+      const panel = el("div", "matinee");
+      const invitation = el("div", "matinee-invitation");
+      const time = el("time", "matinee-time", "22 декабря в 12:00 по Москве");
+      time.dateTime = "2026-12-22T12:00:00+03:00";
+      const enter = el("a", "button matinee-enter", "Вход на утренник ↗");
+      enter.href = url;
+      enter.target = "_blank";
+      enter.rel = "noopener noreferrer";
+      invitation.append(time, el("p", "", "Новогодний утренник для преподавателей · 1 час 30 минут"), enter);
+      panel.append(invitation, el("h3", "", "Что вас ждёт"));
+      for (const [emoji, title, desc] of agenda) {
+        const d = makeDetails(emoji + " " + title, "matinee-item");
+        d.append(el("p", "", desc));
+        panel.append(d);
+      }
+      panel.append(el("p", "matinee-note", "Будем рады увидеться и провести это время вместе. Если хочется, наряжайтесь к встрече и приходите с праздничным настроением! 🎄"));
+      return panel;
     }
   };
 })();
