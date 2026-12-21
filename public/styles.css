@@ -904,3 +904,19 @@ input[type=search],input[type=text]{
 .wish-item input[type=checkbox]{width:18px;height:18px;accent-color:var(--green);cursor:pointer}
 .wish-list textarea{width:100%;min-height:110px;margin-top:8px;border-radius:10px;border:1px solid var(--gold);padding:8px;font:inherit}
 .retrospective-frame{display:block;width:100%;height:min(66vh,680px);margin-top:12px;border:1.5px solid rgba(197,157,98,.5);border-radius:16px;background:#fff}
+/* Matinee Invitation (Day 21) */
+.matinee{margin-top:14px;text-align:left;color:var(--muted);font-size:.9rem;line-height:1.45}
+.matinee-invitation{
+  padding:18px;border-radius:18px;color:#fff7ea;text-align:center;
+  background:radial-gradient(ellipse at 90% 10%,#b94254,transparent 58%),linear-gradient(135deg,#661f2f,#8e2d3f);
+  border:1.5px solid rgba(236,199,134,.55);box-shadow:0 12px 26px rgba(60,16,26,.28);
+}
+.matinee-time{display:block;font-family:Georgia,serif;color:#ffe2a8;font-size:clamp(1.2rem,4vw,1.6rem);font-weight:700}
+.matinee-invitation p{margin:6px 0 14px;color:#f4e6d8;font-size:.88rem}
+.matinee-enter{background:linear-gradient(180deg,#fce7b6,#e9c275);color:#1d3a31;border:1px solid #fff3d1}
+.matinee-enter:hover{background:#ffefc8}
+.matinee h3{margin:16px 0 8px;color:var(--green);font-size:1.05rem}
+.matinee-item{margin:7px 0;border:1px solid rgba(197,157,98,.42);border-radius:12px;background:var(--card)}
+.matinee-item summary{padding:10px 12px;color:var(--ink);font-weight:700;cursor:pointer}
+.matinee-item p{margin:0;padding:0 12px 11px;color:var(--muted);font-size:.87rem}
+.matinee-note{margin-top:12px;font-size:.86rem;color:var(--muted)}
