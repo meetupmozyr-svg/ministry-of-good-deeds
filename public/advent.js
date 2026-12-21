@@ -146,12 +146,7 @@
       route: "#bureau",
       linkLabel: "Перейти в Бюро добрых дел →"
     },
-    21: {
-      short: "Идея года",
-      title: "Одна находка за год",
-      dept: "wins",
-      text: "Какое объяснение, задание или вопрос особенно помогли вашим ученикам в этом году? Сохраните эту идею и пример, с которым она сработала."
-    },
+       21: { short: "Утренник", title: "Приглашаем вас на новогодний утренник!", dept: "words", matinee: "https://mmt-skyeng.loop.ru/plugins/ru.loop.plugin.calls/guest/scheduled/7wgmgt3agibemg3yumgo9ehj6c", text: "Кажется, самое время ненадолго отложить все дела, выдохнуть и просто побыть вместе. Вспомним этот год, улыбнёмся друг другу и проводим его по-праздничному. ❤️" },
     22: {
       short: "Слова",
       title: "Добрые слова для встречи",
@@ -387,7 +382,8 @@
 
     let actionHtml = "";
     if (open && entry.route) {
-      actionHtml = `<a class="button red" href="${esc(entry.route)}" id="advent-route-link">${esc(entry.linkLabel || "Открыть")}</a>`;
+const ext = /^https?:/.test(entry.route) ? ' target="_blank" rel="noopener noreferrer"' : "";
+actionHtml = `<a class="button red" href="${esc(entry.route)}" id="advent-route-link"${ext}>${esc(entry.linkLabel || "Открыть")}</a>`;
     }
 
     const bodyText = open
@@ -419,9 +415,11 @@ const extraNode = open && window.MinistryMusic && entry.music
             ? window.MinistryExtras.renderLessonDigest()
             : open && window.MinistryExtras && entry.wishPractice
               ? window.MinistryExtras.renderWishPractice()
-              : open && window.MinistryExtras && entry.yearRetrospective
+: open && window.MinistryExtras && entry.yearRetrospective
                 ? window.MinistryExtras.renderRetrospective()
-                : null;
+                : open && window.MinistryExtras && entry.matinee
+                  ? window.MinistryExtras.renderMatinee(entry.matinee)
+                  : null;
     if (extraNode) {
       modal.querySelector(".modal-card")?.classList.add("advent-modal-wide");
       const box = modal.querySelector(".advent-modal-scroll") || modal.querySelector(".modal-card");
